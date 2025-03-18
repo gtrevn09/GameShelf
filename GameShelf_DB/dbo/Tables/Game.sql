@@ -1,0 +1,11 @@
+﻿CREATE TABLE [dbo].[Game] (
+    [GameID]         INT             IDENTITY (1, 1) NOT NULL,
+    [GameTitle]      NVARCHAR (200)  NOT NULL,
+    [GameSummary]    NVARCHAR (2500) NOT NULL,
+    [GameCoverImage] NVARCHAR (500)  NULL,
+    [DateAdded]      DATETIME        NOT NULL,
+    [DeveloperID]    INT             NULL,
+    [PublisherID]    INT             NULL,
+    CONSTRAINT [PK_Game] PRIMARY KEY CLUSTERED ([GameID] ASC)
+);
+
