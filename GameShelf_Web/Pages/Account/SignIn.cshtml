@@ -1,0 +1,42 @@
+﻿@page
+@model GameShelf_Web.Pages.Account.SignInModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["NoContainer"] = true; 
+}
+
+<div class="d-flex justify-content-between align-items-start p-3">
+    <img src="~/images/GameShelfLogo.png" alt="GameShelf Logo" style="max-height: 40px;" />
+
+    <div class="d-flex flex-column align-items-end">
+        <a href="/Account/Register" class="btn btn-primary mb-2">Sign up</a>
+        <a href="/" class="btn btn-primary">Home</a>
+    </div>
+</div>
+
+<div class="d-flex flex-column align-items-center justify-content-center min-vh-100 bg-black text-white pt-5">
+    <h1 class="fw-bold text-center mb-2">GameShelf™: Where Your Collection Lives.</h1>
+
+    <div class="p-5 mt-3 rounded" style="background-color: #00aeff; width: 100%; max-width: 700px;">
+        <h2 class="fw-bold text-center text-white mb-4">Enter your GameShelf Username<br />and Password</h2>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.Username" class="form-label text-white">Username:</label>
+                <input asp-for="Input.Username" class="form-control" />
+                <span asp-validation-for="Input.Username" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Input.Password" class="form-label text-white">Password:</label>
+                <input asp-for="Input.Password" class="form-control" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="form-control fw-bold"
+                    style="background: linear-gradient(to bottom, #33ee33, #00cc66); color: black;">
+                LOGIN
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@page
+@model GameShelf_Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    ViewData["NoContainer"] = true;
+}
+
+<div class="position-absolute top-0 end-0 p-3">
+    <a href="/Account/Login" class="btn btn-primary me-2">Sign In</a>
+    <a href="/" class="btn btn-primary">Home</a>
+</div>
+
+<div class="d-flex align-items-center justify-content-center min-vh-100 bg-black text-white">
+
+    <div class="p-5 rounded" style="background-color: #00aeff; width: 100%; max-width: 600px;">
+
+        <h1 class="fw-bold text-center text-white mb-4">Become a user today!</h1>
+        <h2 class="text-center text-white fw-bold mb-4">Enter New Account Info:</h2>
+
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label text-white">New Username:</label>
+                <input asp-for="NewUser.FirstName" type="text" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-white">Email:</label>
+                <input asp-for="NewUser.Email" type="email" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-white">New Password:</label>
+                <input asp-for="NewUser.Password" type="password" class="form-control" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-white">Confirm New Password:</label>
+                <input asp-for="NewUser.ConfirmPassword" type="password" class="form-control" />
+            </div>
+
+            <button type="submit" class="form-control fw-bold"
+                    style="background: linear-gradient(to bottom, #33ee33, #00cc66); color: black;">
+                Create Account
+            </button>
+        </form>
+
+    </div>
+</div>
