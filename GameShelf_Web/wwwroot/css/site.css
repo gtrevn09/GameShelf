@@ -18,5 +18,27 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: black;
+    color: white;
+}
+
+.userInput {
+    vertical-align: middle;
+    color: white;
+    background-color: deepskyblue;
+    margin: 300px auto;
+    padding: 20px;
+    border-radius: 8px;
+
+}
+
+.btnUser {
+    background-color: forestgreen;
+    color: white;
+}
+
+.header-register, .header-profile {
+    text-align: center;
+    color: white;
 }

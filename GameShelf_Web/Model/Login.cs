@@ -2,13 +2,12 @@
 
 namespace GameShelf_Web.Model
 {
-    public class SignIn
+    public class Login
     {
-        
-        [Display(Name = "Username")]
+        [Required(ErrorMessage = "Username is required!")]
         public string Username { get; set; }
 
-        
+        [Required(ErrorMessage = "Password is required!")]
         [DataType(DataType.Password)]
         public string Password { get; set; }
     }

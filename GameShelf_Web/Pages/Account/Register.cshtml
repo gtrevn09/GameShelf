@@ -3,36 +3,14 @@
 @{
     
 }
-<style>
-    body {
-        background-color: black;
-    }
-
-    .userInput{
-        align-content: center;
-        color: white;
-        background-color: deepskyblue;
-        margin: 50px;
-        padding: 20px;
-        border-radius: 8px;
-    }
-
-    .btn {
-        background-color: forestgreen;
-        color: white;
-    }
-
-    .header-register {
-        text-align: center;
-        color: white;
-    }
-</style>
 
 <div class="userInput">
     <div class="row">
-        <div class="col-12">
-            <h1 class="form-label fs-1 header-register">Become a User Today!</h1>
-            <h3 class="form-label fs-3 header-register">Enter Account Information</h3>
+        <div class="col-12 text-center">
+            <label class="form-label fs-1 header-register">Become a User Today!</label>
+        </div>
+        <div class="col-12 text-center">
+            <label class="form-label fs-4 header-register">Enter Account Information</label>
         </div>
     </div>
     <form method="post">
@@ -42,6 +20,7 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.FirstName" type="text" class="form-control"/>
+                <span asp-validation-for="NewUser.FirstName" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
@@ -50,6 +29,7 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.LastName" type="text" class="form-control" />
+                <span asp-validation-for="NewUser.LastName" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
@@ -58,6 +38,7 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.UserName" type="text" class="form-control" />
+                <span asp-validation-for="NewUser.UserName" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
@@ -66,6 +47,7 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.Email" type="email" class="form-control" />
+                <span asp-validation-for="NewUser.Email" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
@@ -74,6 +56,7 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.Password" type="password" class="form-control" />
+                <span asp-validation-for="NewUser.Password" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
@@ -82,11 +65,12 @@
             </div>
             <div class="col-12">
                 <input asp-for="NewUser.ConfirmPassword" type="password" class="form-control" />
+                <span asp-validation-for="NewUser.ConfirmPassword" class="text-danger"></span>
             </div>
         </div>
         <div class="row my-2">
             <div clas="12">
-                <button type="submit" class="form-control btn btn-primary">Register</button>
+                <button type="submit" class="form-control btnUser btn-primary">Register</button>
             </div>
         </div>
     </form>

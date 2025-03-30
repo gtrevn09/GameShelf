@@ -2,7 +2,7 @@ using GameShelf_Web.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
-
+using GameShelf_Business;
 namespace GameShelf_Web.Pages.Account
 {
     public class RegisterModel : PageModel
@@ -12,7 +12,7 @@ namespace GameShelf_Web.Pages.Account
         public void OnGet()
         {
             NewUser = new Registration();
-            
+
         }
 
         public IActionResult OnPost()
@@ -22,25 +22,25 @@ namespace GameShelf_Web.Pages.Account
             {
                 //save user to database
                 // 1. create connection to database
-                string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=GameShelf;Trusted_Connection=True;";
-                SqlConnection connection = new SqlConnection(connectionString);
-                // 2. create sql query to insert
-                string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword) VALUES (@UserName, @FirstName, @LastName, @Email, @Password)";
-                SqlCommand command = new SqlCommand(cmdText, connection);
-                command.Parameters.AddWithValue("@UserName", NewUser.UserName);
-                command.Parameters.AddWithValue("@FirstName", NewUser.FirstName);
-                command.Parameters.AddWithValue("@LastName", NewUser.LastName);
-                command.Parameters.AddWithValue("@Email", NewUser.Email);
-                command.Parameters.AddWithValue("@Password", NewUser.Password);
-                // 3. execute query
-                connection.Open();
-                command.ExecuteNonQuery();
-                // 4. close connection
+            
 
-                connection.Close();
+                using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
+                {
+                    // 2. create sql query to insert
+                    string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword) VALUES (@UserName, @FirstName, @LastName, @Email, @Password)";
+                    SqlCommand command = new SqlCommand(cmdText, connection);
+                    command.Parameters.AddWithValue("@UserName", NewUser.UserName);
+                    command.Parameters.AddWithValue("@FirstName", NewUser.FirstName);
+                    command.Parameters.AddWithValue("@LastName", NewUser.LastName);
+                    command.Parameters.AddWithValue("@Email", NewUser.Email);
+                    command.Parameters.AddWithValue("@Password", AppHelper.GeneratePasswordHash(NewUser.Password));
+                    // 3. execute query
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
 
                 //redirect to login page
-                return RedirectToPage("SignIn");
+                return RedirectToPage("/Account/SignIn");
             }
             else
             {
