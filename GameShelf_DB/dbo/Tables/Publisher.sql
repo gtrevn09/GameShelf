@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[GamePublisher] (
+﻿CREATE TABLE [dbo].[Publisher] (
     [PublisherID]          INT             IDENTITY (1, 1) NOT NULL,
     [PublisherName]        NVARCHAR (250)  NOT NULL,
     [PublisherDescription] NVARCHAR (2500) NULL,

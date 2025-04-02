@@ -8,6 +8,6 @@
     [GameID]            INT            NOT NULL,
     CONSTRAINT [PK__Develope__DE084CD1059FE505] PRIMARY KEY CLUSTERED ([DeveloperID] ASC),
     CONSTRAINT [FK_Developer_Game] FOREIGN KEY ([GameID]) REFERENCES [dbo].[Game] ([GameID]),
-    CONSTRAINT [FK_Developer_GamePublisher] FOREIGN KEY ([PublisherID]) REFERENCES [dbo].[GamePublisher] ([PublisherID])
+    CONSTRAINT [FK_Developer_GamePublisher] FOREIGN KEY ([PublisherID]) REFERENCES [dbo].[Publisher] ([PublisherID])
 );
 

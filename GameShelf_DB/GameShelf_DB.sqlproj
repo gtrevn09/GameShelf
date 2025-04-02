@@ -70,10 +70,15 @@
     <Build Include="dbo\Tables\SystemUser.sql" />
     <Build Include="dbo\Tables\UserList.sql" />
     <Build Include="dbo\Tables\UserWishList.sql" />
-    <Build Include="dbo\Tables\GamePublisher.sql" />
-    <Build Include="dbo\Tables\GameReviews.sql" />
     <Build Include="dbo\Tables\Console.sql" />
     <Build Include="dbo\Tables\Developer.sql" />
+    <Build Include="dbo\Tables\UserListGame.sql" />
+    <Build Include="dbo\Tables\SystemUserWishList.sql" />
+    <Build Include="dbo\Tables\SystemUserReview.sql" />
+    <Build Include="dbo\Tables\SystemUserList.sql" />
+    <Build Include="dbo\Tables\Review.sql" />
+    <Build Include="dbo\Tables\Publisher.sql" />
+    <Build Include="dbo\Tables\GameReview.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="Data-import.sql" />
