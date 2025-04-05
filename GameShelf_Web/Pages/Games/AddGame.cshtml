@@ -2,3 +2,84 @@
 @model GameShelf_Web.Pages.Games.AddGameModel
 @{
 }
+
+<div class="userInput">
+    <div class="row">
+        <div class="col-12 text-center">
+            <label class="form-label fs-1 header-register">Add a game to GameShelf!</label>
+        </div>
+    </div>
+    <form method="post">
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.GameTitle" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="NewGame.GameTitle" type="text" class="form-control"/>
+                <span asp-validation-for="NewGame.GameTitle" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.GameSummary" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="NewGame.GameSummary" type="text" class="form-control" />
+                <span asp-validation-for="NewGame.GameSummary" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.GameCoverImage" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="NewGame.GameCoverImage" type="text" class="form-control" />
+                <span asp-validation-for="NewGame.GameCoverImage" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.DateAdded" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="NewGame.DateAdded" type="text" class="form-control" />
+                <span asp-validation-for="NewGame.DateAdded" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.DeveloperID" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <select asp-for="NewGame.DeveloperID" class="form-control" asp-items="Model.Developers"></select>
+                <span asp-validation-for="NewGame.DeveloperID" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="NewGame.PublisherID" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <select asp-for="NewGame.PublisherID" class="form-control" asp-items="Model.Publishers"></select>
+                <span asp-validation-for="NewGame.PublisherID" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4">
+                <label class="form-label">Genres</label>
+            </div>
+            <div class="col-12">
+                @foreach (var g in Model.Genres)
+                {
+                    <input type="checkbox" value="@g.GenreID" class="form-check-input" name="SelectedGenreIDs" checked="@g.IsSelected"/>
+                    <label> class="form-label">@g.GenreName</label>
+                }
+            </div>
+        </div>
+        <div class="row my-2">
+            <div clas="12">
+                <button type="submit" class="form-control btnUser btn-primary">Add Game</button>
+            </div>
+        </div>
+    </form>
+</div>

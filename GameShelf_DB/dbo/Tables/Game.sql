@@ -6,6 +6,8 @@
     [DateAdded]      DATETIME        NOT NULL,
     [DeveloperID]    INT             NULL,
     [PublisherID]    INT             NULL,
-    CONSTRAINT [PK_Game] PRIMARY KEY CLUSTERED ([GameID] ASC)
+    CONSTRAINT [PK_Game] PRIMARY KEY CLUSTERED ([GameID] ASC),
+    CONSTRAINT [FK_Game_Developer] FOREIGN KEY ([DeveloperID]) REFERENCES [dbo].[Developer] ([DeveloperID]),
+    CONSTRAINT [FK_Game_Publisher] FOREIGN KEY ([PublisherID]) REFERENCES [dbo].[Publisher] ([PublisherID])
 );
 
