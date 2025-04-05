@@ -20,7 +20,30 @@ namespace GameShelf_Web.Pages.Games
         public void OnGet()
         {
             PopulateDeveloperList();
-            //PopulatePublisherList();
+            PopulatePublisherList();
+            PopulateGenreList();
+        }
+
+        private void PopulateGenreList()
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                conn.Open();
+                string sql = "SELECT GenreID, GenreName FROM Genre";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        var genre = new GenreInfo();
+                        genre.GenreID = int.Parse(reader["GenreID"].ToString());
+                        genre.GenreName = reader["GenreName"].ToString();
+                        genre.IsSelected = false;
+                        Genres.Add(genre);
+                    }
+                }
+            }
         }
 
         private void PopulateDeveloperList()
@@ -40,10 +63,44 @@ namespace GameShelf_Web.Pages.Games
                         developer.Text = reader["DeveloperName"].ToString();
                         Developers.Add(developer);
                     }
+                    var defaultDeveloper = new SelectListItem();
+                    defaultDeveloper.Value = "0";
+                    defaultDeveloper.Text = "-Select a Developer-";
+                    Developers.Insert(0, defaultDeveloper);
+                }
+            }
+        }
+
+        private void PopulatePublisherList()
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                conn.Open();
+                string sql = "SELECT PublisherID, PublisherName FROM Publisher";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        var publisher = new SelectListItem();
+                        publisher.Value = reader["PublisherID"].ToString();
+                        publisher.Text = reader["PublisherName"].ToString();
+                        Publishers.Add(publisher);
+                    }
+                    var defaultPublisher = new SelectListItem();
+                    defaultPublisher.Value = "0";
+                    defaultPublisher.Text = "-Select a Publisher-";
+                    Publishers.Insert(0, defaultPublisher);
                 }
             }
         }
     }
+
+    //public void onPost()
+    //    {
+
+    //    }
 
     public class GenreInfo
     {

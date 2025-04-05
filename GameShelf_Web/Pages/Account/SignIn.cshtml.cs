@@ -4,6 +4,9 @@ using GameShelf_Web.Model;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Data.SqlClient;
 using GameShelf_Business;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 
 namespace GameShelf_Web.Pages.Account
 {
@@ -31,7 +34,7 @@ namespace GameShelf_Web.Pages.Account
                 using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     // SQL query to retrieve the hashed password of the user from the database
-                    string cmdText = "SELECT SYSTEMUSERPASSWORD FROM SYSTEMUSER WHERE SYSTEMUSERUSERNAME = @username";
+                    string cmdText = "SELECT SystemUserID, SystemUserPassword, SystemUserFirstName from SystemUser where SystemUserUserName = @username";
                     SqlCommand cmd = new SqlCommand(cmdText, connection);
 
                     // Add the username parameter to the SQL command to prevent SQL injection
@@ -50,11 +53,34 @@ namespace GameShelf_Web.Pages.Account
                         reader.Read();
 
                         // Get the hashed password from the first column of the result set
-                        string passwordHash = reader.GetString(0);
+                        string passwordHash = reader.GetString(1);
 
                         // Verify the entered password against the stored hash
                         if (AppHelper.VerifyPassword(LoginUser.Password, passwordHash))
                         {
+
+                            //create a user name claim
+                            Claim userNameClaim = new Claim(ClaimTypes.Name, LoginUser.Username);
+                            //create userID claim
+                            Claim userIDClaim = new Claim(ClaimTypes.NameIdentifier, reader.GetInt32(0).ToString());
+                            //create name claim
+                            Claim nameClaim = new Claim(ClaimTypes.GivenName, reader.GetString(2));
+
+                            //create list of claims
+                            List<Claim> claims = new List<Claim> { userNameClaim, userIDClaim, nameClaim };
+
+                            //create identity
+                            ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                            //create claims principal
+                            ClaimsPrincipal claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
+
+                            //sign in user
+                            HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
+
+                            // Update the last login time in the database
+                            UpdateUserLoginTime(reader.GetInt32(0));
+
                             // Password is correct, redirect the user to the profile page
                             return RedirectToPage("/Account/Profile");
                         }
@@ -77,6 +103,19 @@ namespace GameShelf_Web.Pages.Account
             {
                 // Return to the page if the model state is invalid (e.g., missing fields)
                 return Page();
+            }
+        }
+
+        private void UpdateUserLoginTime(int v)
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                conn.Open();
+                string sql = "UPDATE SystemUser SET LastLoginTime = @lastLoginTime WHERE SystemUserID = @userID";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@lastLoginTime", DateTime.Now);
+                cmd.Parameters.AddWithValue("@userID", v);
+                cmd.ExecuteNonQuery();
             }
         }
     }

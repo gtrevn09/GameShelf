@@ -27,13 +27,14 @@ namespace GameShelf_Web.Pages.Account
                 using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     // 2. create sql query to insert
-                    string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword) VALUES (@UserName, @FirstName, @LastName, @Email, @Password)";
+                    string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword, SystemUserProfileImage) VALUES (@UserName, @FirstName, @LastName, @Email, @Password, @ProfileImage)";
                     SqlCommand command = new SqlCommand(cmdText, connection);
                     command.Parameters.AddWithValue("@UserName", NewUser.UserName);
                     command.Parameters.AddWithValue("@FirstName", NewUser.FirstName);
                     command.Parameters.AddWithValue("@LastName", NewUser.LastName);
                     command.Parameters.AddWithValue("@Email", NewUser.Email);
                     command.Parameters.AddWithValue("@Password", AppHelper.GeneratePasswordHash(NewUser.Password));
+                    command.Parameters.AddWithValue("@ProfileImage", "default.png");
                     // 3. execute query
                     connection.Open();
                     command.ExecuteNonQuery();

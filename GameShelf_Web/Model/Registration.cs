@@ -24,6 +24,7 @@ namespace GameShelf_Web.Model
 
         [Display(Name = "Confirm Password")]
         [Required(ErrorMessage = "Confirm Password is required.")]
+        [Compare("Password", ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; }
     }
 }
