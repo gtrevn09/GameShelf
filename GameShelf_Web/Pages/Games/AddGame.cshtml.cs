@@ -4,9 +4,11 @@ using GameShelf_Web.Model;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
 using GameShelf_Business;
+using Microsoft.AspNetCore.Authorization;
 
 namespace GameShelf_Web.Pages.Games
 {
+    [Authorize]
     [BindProperties]
     public class AddGameModel : PageModel
     {
@@ -22,6 +24,46 @@ namespace GameShelf_Web.Pages.Games
             PopulateDeveloperList();
             PopulatePublisherList();
             PopulateGenreList();
+        }
+
+        public IActionResult OnPost()
+        {
+            if (ModelState.IsValid)
+            {
+                using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+                {
+                    conn.Open();
+                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID) " +
+                                 "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID); SELECT SCOPE_IDENTITY();";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@GameTitle", NewGame.GameTitle);
+                    cmd.Parameters.AddWithValue("@GameSummary", NewGame.GameSummary);
+                    cmd.Parameters.AddWithValue("@GameCoverImage", NewGame.GameCoverImage);
+                    cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
+                    cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
+                    cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    int gameID = int.Parse(cmd.ExecuteScalar().ToString());
+
+                    for (int i = 0; i < SelectedGenreIDs.Count; i++)
+                    {
+                        string sqlGenre = "INSERT INTO GameGenre (GameID, GenreID) VALUES (@GameID, @GenreID)";
+                        SqlCommand cmdGenre = new SqlCommand(sqlGenre, conn);
+                        cmdGenre.Parameters.AddWithValue("@GameID", gameID);
+                        cmdGenre.Parameters.AddWithValue("@GenreID", SelectedGenreIDs[i]);
+                        cmdGenre.ExecuteNonQuery();
+                    }
+                }
+                return RedirectToPage("/Games/BrowseGames");
+            }
+            else
+            {
+                PopulateDeveloperList();
+                PopulatePublisherList();
+                PopulateGenreList();
+                return Page();
+            }
         }
 
         private void PopulateGenreList()

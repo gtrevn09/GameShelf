@@ -3,7 +3,7 @@
 @{
 }
 
-<div class="userInput">
+<div class="mainBackground">
     <div class="row my-2">
         <div class="col-12 text-center">
             <label class="form-label fs-1 header-register">Add a game to GameShelf!</label>
@@ -37,15 +37,7 @@
                 <span asp-validation-for="NewGame.GameCoverImage" class="text-danger"></span>
             </div>
         </div>
-        <div class="row my-2">
-            <div class="col-4">
-                <label asp-for="NewGame.DateAdded" class="form-label"></label>
-            </div>
-            <div class="col-12">
-                <input asp-for="NewGame.DateAdded" type="text" class="form-control" />
-                <span asp-validation-for="NewGame.DateAdded" class="text-danger"></span>
-            </div>
-        </div>
+        
         <div class="row my-2">
             <div class="col-4">
                 <label asp-for="NewGame.DeveloperID" class="form-label"></label>
