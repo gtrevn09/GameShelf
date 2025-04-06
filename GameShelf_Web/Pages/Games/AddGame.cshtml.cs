@@ -8,9 +8,8 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace GameShelf_Web.Pages.Games
 {
-    // Authorize attribute ensures that only authenticated users can access this page
+    
     [Authorize]
-    // BindProperties automatically binds form fields to properties of this model
     [BindProperties]
     public class AddGameModel : PageModel
     {
