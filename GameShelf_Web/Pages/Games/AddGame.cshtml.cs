@@ -8,17 +8,24 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace GameShelf_Web.Pages.Games
 {
+    // Authorize attribute ensures that only authenticated users can access this page
     [Authorize]
+    // BindProperties automatically binds form fields to properties of this model
     [BindProperties]
     public class AddGameModel : PageModel
     {
+        // Holds the data for the new game being added
         public Game NewGame { get; set; }
+
+        // Lists to populate the drop-down menus for developers and publishers
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
 
-        public List <GenreInfo> Genres { get; set; } = new List<GenreInfo>();
-        public List <int> SelectedGenreIDs { get; set; } = new List<int>();
+        // List of available genres and a list of selected genre IDs
+        public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
+        public List<int> SelectedGenreIDs { get; set; } = new List<int>();
 
+        // Populates drop-down lists when the page is first loaded
         public void OnGet()
         {
             PopulateDeveloperList();
@@ -26,26 +33,32 @@ namespace GameShelf_Web.Pages.Games
             PopulateGenreList();
         }
 
+        // Handles the submission of the Add Game form
         public IActionResult OnPost()
         {
+            // Checks if the form data is valid before proceeding
             if (ModelState.IsValid)
             {
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
-                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID) " +
-                                 "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID); SELECT SCOPE_IDENTITY();";
+                    // SQL query to insert the game data and retrieve the newly inserted game ID
+                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID) VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID); SELECT SCOPE_IDENTITY();";
                     SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    // Binding user input to SQL command parameters to prevent SQL injection
                     cmd.Parameters.AddWithValue("@GameTitle", NewGame.GameTitle);
                     cmd.Parameters.AddWithValue("@GameSummary", NewGame.GameSummary);
                     cmd.Parameters.AddWithValue("@GameCoverImage", NewGame.GameCoverImage);
                     cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
                     cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
                     cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
-                    int rowsAffected = cmd.ExecuteNonQuery();
 
+                    // Execute the insert command and retrieve the newly generated game ID
+                    int rowsAffected = cmd.ExecuteNonQuery();
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
 
+                    // Loop through each selected genre ID and add a record linking the game to its genres
                     for (int i = 0; i < SelectedGenreIDs.Count; i++)
                     {
                         string sqlGenre = "INSERT INTO GameGenre (GameID, GenreID) VALUES (@GameID, @GenreID)";
@@ -55,10 +68,12 @@ namespace GameShelf_Web.Pages.Games
                         cmdGenre.ExecuteNonQuery();
                     }
                 }
+                // Redirects to the BrowseGames page upon successful submission
                 return RedirectToPage("/Games/BrowseGames");
             }
             else
             {
+                // Reloads the drop-down lists if the form submission fails validation
                 PopulateDeveloperList();
                 PopulatePublisherList();
                 PopulateGenreList();
@@ -66,6 +81,7 @@ namespace GameShelf_Web.Pages.Games
             }
         }
 
+        // Retrieves a list of genres from the database and populates the Genres list
         private void PopulateGenreList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -88,6 +104,7 @@ namespace GameShelf_Web.Pages.Games
             }
         }
 
+        // Retrieves the list of developers from the database and populates the Developers list
         private void PopulateDeveloperList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -105,6 +122,7 @@ namespace GameShelf_Web.Pages.Games
                         developer.Text = reader["DeveloperName"].ToString();
                         Developers.Add(developer);
                     }
+                    // Adds a default option to prompt the user to select a developer
                     var defaultDeveloper = new SelectListItem();
                     defaultDeveloper.Value = "0";
                     defaultDeveloper.Text = "-Select a Developer-";
@@ -113,6 +131,7 @@ namespace GameShelf_Web.Pages.Games
             }
         }
 
+        // Retrieves the list of publishers from the database and populates the Publishers list
         private void PopulatePublisherList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -130,6 +149,7 @@ namespace GameShelf_Web.Pages.Games
                         publisher.Text = reader["PublisherName"].ToString();
                         Publishers.Add(publisher);
                     }
+                    // Adds a default option to prompt the user to select a publisher
                     var defaultPublisher = new SelectListItem();
                     defaultPublisher.Value = "0";
                     defaultPublisher.Text = "-Select a Publisher-";
@@ -139,11 +159,7 @@ namespace GameShelf_Web.Pages.Games
         }
     }
 
-    //public void onPost()
-    //    {
-
-    //    }
-
+    // represents genre
     public class GenreInfo
     {
         public int GenreID { get; set; }
