@@ -12,7 +12,6 @@ namespace GameShelf_Web.Pages.Account
         public void OnGet()
         {
             NewUser = new Registration();
-
         }
 
         public IActionResult OnPost()

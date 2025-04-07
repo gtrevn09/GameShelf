@@ -106,6 +106,7 @@ namespace GameShelf_Web.Pages.Account
             }
         }
 
+        //simply update time of last login
         private void UpdateUserLoginTime(int v)
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))

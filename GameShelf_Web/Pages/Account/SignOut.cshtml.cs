@@ -9,6 +9,7 @@ namespace GameShelf_Web.Pages.Account
     {
         public void OnGet()
         {
+            //Deletes the authentication cookie and redirects to the sign-in page
             HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             Response.Redirect("/Account/SignIn");
         }

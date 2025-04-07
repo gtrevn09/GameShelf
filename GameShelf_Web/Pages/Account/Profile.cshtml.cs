@@ -15,10 +15,12 @@ namespace GameShelf_Web.Pages.Account
         public ProfileView UserProfile { get; set; } = new ProfileView();
         public void OnGet()
         {
+            //get user id
             int userID = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
             PopulateUserProfile(userID);
         }
 
+        //method responsible for populating the user profile
         private void PopulateUserProfile(int userID)
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
