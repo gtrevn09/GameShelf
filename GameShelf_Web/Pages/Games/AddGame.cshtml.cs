@@ -54,7 +54,7 @@ namespace GameShelf_Web.Pages.Games
                     cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
 
                     // Execute the insert command and retrieve the newly generated game ID
-                    int rowsAffected = cmd.ExecuteNonQuery();
+                    //int rowsAffected = cmd.ExecuteNonQuery();
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
 
                     // Loop through each selected genre ID and add a record linking the game to its genres
