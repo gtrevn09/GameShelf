@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace GameShelf_Web.Pages.Games
 {
-    
     [Authorize]
     [BindProperties]
     public class AddGameModel : PageModel
@@ -16,9 +15,10 @@ namespace GameShelf_Web.Pages.Games
         // Holds the data for the new game being added
         public Game NewGame { get; set; }
 
-        // Lists to populate the drop-down menus for developers and publishers
+        // Lists to populate the drop-down menus for developers, publishers, and platforms
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
+        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); // Added Platforms dropdown
 
         // List of available genres and a list of selected genre IDs
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
@@ -30,6 +30,7 @@ namespace GameShelf_Web.Pages.Games
             PopulateDeveloperList();
             PopulatePublisherList();
             PopulateGenreList();
+            PopulatePlatformList(); // Populate Platforms list
         }
 
         // Handles the submission of the Add Game form
@@ -42,7 +43,8 @@ namespace GameShelf_Web.Pages.Games
                 {
                     conn.Open();
                     // SQL query to insert the game data and retrieve the newly inserted game ID
-                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID) VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID); SELECT SCOPE_IDENTITY();";
+                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID, PlatformID) " +
+                                 "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID, @PlatformID); SELECT SCOPE_IDENTITY();";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     // Binding user input to SQL command parameters to prevent SQL injection
@@ -52,9 +54,8 @@ namespace GameShelf_Web.Pages.Games
                     cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
                     cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
                     cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
+                    cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID); // Added PlatformID parameter
 
-                    // Execute the insert command and retrieve the newly generated game ID
-                    //int rowsAffected = cmd.ExecuteNonQuery();
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
 
                     // Loop through each selected genre ID and add a record linking the game to its genres
@@ -76,30 +77,8 @@ namespace GameShelf_Web.Pages.Games
                 PopulateDeveloperList();
                 PopulatePublisherList();
                 PopulateGenreList();
+                PopulatePlatformList(); // Ensure Platforms list is reloaded
                 return Page();
-            }
-        }
-
-        // Retrieves a list of genres from the database and populates the Genres list
-        private void PopulateGenreList()
-        {
-            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
-            {
-                conn.Open();
-                string sql = "SELECT GenreID, GenreName FROM Genre";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
-                    {
-                        var genre = new GenreInfo();
-                        genre.GenreID = int.Parse(reader["GenreID"].ToString());
-                        genre.GenreName = reader["GenreName"].ToString();
-                        genre.IsSelected = false;
-                        Genres.Add(genre);
-                    }
-                }
             }
         }
 
@@ -156,9 +135,59 @@ namespace GameShelf_Web.Pages.Games
                 }
             }
         }
+
+        // Retrieves a list of genres from the database and populates the Genres list
+        private void PopulateGenreList()
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                conn.Open();
+                string sql = "SELECT GenreID, GenreName FROM Genre";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        var genre = new GenreInfo();
+                        genre.GenreID = int.Parse(reader["GenreID"].ToString());
+                        genre.GenreName = reader["GenreName"].ToString();
+                        genre.IsSelected = false;
+                        Genres.Add(genre);
+                    }
+                }
+            }
+        }
+
+        // Retrieves the list of platforms from the database and populates the Platforms list
+        private void PopulatePlatformList()
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                conn.Open();
+                string sql = "SELECT PlatformID, PlatformName FROM Platform";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        var platform = new SelectListItem();
+                        platform.Value = reader["PlatformID"].ToString();
+                        platform.Text = reader["PlatformName"].ToString();
+                        Platforms.Add(platform);
+                    }
+                    // Adds a default option to prompt the user to select a platform
+                    var defaultPlatform = new SelectListItem();
+                    defaultPlatform.Value = "0";
+                    defaultPlatform.Text = "-Select a Platform-";
+                    Platforms.Insert(0, defaultPlatform);
+                }
+            }
+        }
     }
 
-    // represents genre
+    // Represents genre
     public class GenreInfo
     {
         public int GenreID { get; set; }

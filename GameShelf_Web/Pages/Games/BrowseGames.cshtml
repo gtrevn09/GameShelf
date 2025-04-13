@@ -1,4 +1,67 @@
 ﻿@page
 @model GameShelf_Web.Pages.Games.BrowseGamesModel
 @{
+    <div class="container">
+        <!-- Bootstrap container for responsive layout -->
+        <div class="row text-center">
+            <div class="col-12">
+                <label class="fs-1 header-profile">Browse Games</label>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-2">
+                <a asp-page="AddGame" class="btn btn-primary">Add Game</a>
+            </div>
+        </div>
+
+        <form method="post">
+            @if (Model.GameList.Count != 0)
+            {
+                @foreach (var Game in Model.GameList)
+                {
+                    <div class="row my-4 d-flex align-items-start">
+                        <div class="col-md-4 text-center">
+                            <img src="@Game.GameCoverImage" alt="Game Cover" class="img-thumbnail img-fluid" />
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row my-2">
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Title:</label>
+                                    <span>@Game.GameTitle</span>
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Publisher:</label>
+                                    <span>@Game.PublisherName</span>
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Developer:</label>
+                                    <span>@Game.DeveloperName</span>
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Description:</label>
+                                    <span>@Game.GameDescription</span>
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Platform:</label>
+                                    <span>@Game.PlatformName</span>
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label fw-bold">Platform ID:</label>
+                                    <span>@Game.PlatformID</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="row text-center">
+                    <div class="col-12">
+                        <label class="form-label">No games yet. Click to add a new game</label>
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
 }
