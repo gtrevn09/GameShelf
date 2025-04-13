@@ -77,5 +77,20 @@ namespace GameShelf_Web.Pages.Games
                 return genres; // Return the genres
             }
         }
+
+        public IActionResult OnPostDelete(int GameID)
+        {
+            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+            {
+                //delete game from datatbase
+                string cmdText = "DELETE FROM Game WHERE GameID = @GameID";
+                SqlCommand cmd = new SqlCommand(cmdText, conn);
+                cmd.Parameters.AddWithValue("@GameID", GameID);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+            PopulateGameList();
+            return RedirectToPage("BrowseGames");
+        }
     }
 }

@@ -24,7 +24,7 @@
                             <img src="@Game.GameCoverImage" alt="Game Cover" class="img-thumbnail img-fluid" />
                         </div>
                         <div class="col-md-8">
-                            <div class="row my-2">
+                            <div class="row my-2"> <!--right column-->
                                 <div class="col-12 mb-2">
                                     <label class="form-label fw-bold">Title:</label>
                                     <span>@Game.GameTitle</span>
@@ -50,8 +50,15 @@
                                     <span>@Game.PlatformID</span>
                                 </div>
                             </div>
+                            <div class="row my-2">
+                                <div class="col-12">
+									<a asp-page="EditGame" asp-route-id="@Game.GameID" class="btn btn-primary">Edit</a>
+                                    <button onclick="return confirm('Are you sure you want to delete this game? Process cannot be undone')" class="btn btn-danger" asp-route-id="@Game.GameID" asp-asp-page-handler="Delete">Delete</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    <hr />
                 }
             }
             else
