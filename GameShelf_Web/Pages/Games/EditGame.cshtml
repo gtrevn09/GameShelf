@@ -1,4 +1,104 @@
-﻿@page
+﻿@page "{id:int}"
 @model GameShelf_Web.Pages.Games.EditGameModel
 @{
+    Layout = "_Layout-Authenticated";
 }
+
+<div class="mainBackground">
+    <div class="row my-2">
+        <div class="col-12 text-center">
+            <label class="form-label fs-1 header-register">Edit Game!</label>
+        </div>
+    </div>
+    <form method="post">
+        <input type="hidden" asp-for="CurrentGame.GameID" />
+        <!-- Game Title -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.GameTitle" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="CurrentGame.GameTitle" class="form-control" />
+                <span asp-validation-for="CurrentGame.GameTitle" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Game Summary -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.GameSummary" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <textarea asp-for="CurrentGame.GameSummary" class="form-control"></textarea>
+                <span asp-validation-for="CurrentGame.GameSummary" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Game Cover Image -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.GameCoverImage" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="CurrentGame.GameCoverImage" class="form-control" />
+                <span asp-validation-for="CurrentGame.GameCoverImage" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Developer -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.DeveloperID" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <select asp-for="CurrentGame.DeveloperID" class="form-control" asp-items="Model.Developers"></select>
+                <span asp-validation-for="CurrentGame.DeveloperID" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Platform -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.PlatformID" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <select asp-for="CurrentGame.PlatformID" class="form-control" asp-items="Model.Platforms"></select>
+                <span asp-validation-for="CurrentGame.PlatformID" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Publisher -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGame.PublisherID" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <select asp-for="CurrentGame.PublisherID" class="form-control" asp-items="Model.Publishers"></select>
+                <span asp-validation-for="CurrentGame.PublisherID" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Genres -->
+        <div class="row my-2">
+            <div class="col-4">
+                <label class="form-label">Genres</label>
+            </div>
+            <div class="col-12 m-2 d-flex flex-wrap">
+                @foreach (var g in Model.Genres)
+                {
+                    <div class="form-check me-3 mb-2">
+                        <input type="checkbox" value="@g.GenreID" class="form-check-input" name="SelectedGenreIDs" checked="@g.IsSelected" />
+                        <label class="form-check-label">@g.GenreName</label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="row my-2">
+            <div class="col-12">
+                <button type="submit" class="form-control btnUser btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </form>
+</div>
