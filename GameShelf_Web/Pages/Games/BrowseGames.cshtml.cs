@@ -44,7 +44,7 @@ namespace GameShelf_Web.Pages.Games
                             DeveloperName = reader.GetString(4),
                             PublisherName = reader.GetString(5),
                             PlatformName = reader.GetString(6),
-                            PlatformID = reader.GetInt32(7), // Populate PlatformID
+                            PlatformID = reader.GetInt32(7), 
                             GenreNames = PopulateGameGenres(reader.GetInt32(0)) // Call the method to get genres
                         };
                         GameList.Add(game);

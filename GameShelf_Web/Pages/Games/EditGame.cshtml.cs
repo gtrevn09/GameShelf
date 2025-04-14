@@ -18,7 +18,7 @@ namespace GameShelf_Web.Pages.Games
         // Lists to populate the drop-down menus for developers, publishers, and platforms
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); // Added Platforms dropdown
+        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); 
 
         // List of available genres and a list of selected genre IDs
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
@@ -222,16 +222,16 @@ namespace GameShelf_Web.Pages.Games
                         Genres.Add(genre);
                         if (SelectedGenreIDs.Contains(genre.GenreID))
                         {
-                            genre.IsSelected = true; // Mark the genre as selected if it exists in the selected IDs
+                            genre.IsSelected = true; 
                         }
                         else
                         {
-                            genre.IsSelected = false; // Mark the genre as not selected
+                            genre.IsSelected = false; 
                         }
                     }
                 }
             }
-        } // Correctly added closing bracket for PopulateGenreList
+        } 
 
         // Retrieves the list of platforms from the database and populates the Platforms list
         private void PopulatePlatformList()

@@ -18,7 +18,7 @@ namespace GameShelf_Web.Pages.Games
         // Lists to populate the drop-down menus for developers, publishers, and platforms
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); // Added Platforms dropdown
+        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); 
 
         // List of available genres and a list of selected genre IDs
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
@@ -30,10 +30,10 @@ namespace GameShelf_Web.Pages.Games
             PopulateDeveloperList();
             PopulatePublisherList();
             PopulateGenreList();
-            PopulatePlatformList(); // Populate Platforms list
+            PopulatePlatformList(); 
         }
 
-        // Handles the submission of the Add Game form
+        // Handles submission of the Add Game form
         public IActionResult OnPost()
         {
             // Checks if the form data is valid before proceeding
@@ -54,7 +54,7 @@ namespace GameShelf_Web.Pages.Games
                     cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
                     cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
                     cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
-                    cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID); // Added PlatformID parameter
+                    cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID); 
 
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
 
@@ -77,7 +77,7 @@ namespace GameShelf_Web.Pages.Games
                 PopulateDeveloperList();
                 PopulatePublisherList();
                 PopulateGenreList();
-                PopulatePlatformList(); // Ensure Platforms list is reloaded
+                PopulatePlatformList(); 
                 return Page();
             }
         }
@@ -187,7 +187,7 @@ namespace GameShelf_Web.Pages.Games
         }
     }
 
-    // Represents genre
+    // GenreInfo class to hold genre information
     public class GenreInfo
     {
         public int GenreID { get; set; }
