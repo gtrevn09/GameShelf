@@ -25,12 +25,12 @@ namespace GameShelf_Web.Pages.Account
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
-                conn.Open();
+                conn.Open(); // opens connection
                 string sql = "SELECT SystemUserFirstName, SystemUserLastName, SystemUserUserName, SystemUserEmail, SystemUserProfileImage, LastLoginTime FROM SystemUser WHERE SystemUserID = @userID";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlCommand cmd = new SqlCommand(sql, conn);  // create sql cmnd
                 cmd.Parameters.AddWithValue("@userID", userID);
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
+                if (reader.HasRows) // read all rows
                 {
                     reader.Read();
                     UserProfile.FirstName = reader.GetString(0);

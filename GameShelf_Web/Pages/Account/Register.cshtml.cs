@@ -24,7 +24,7 @@ namespace GameShelf_Web.Pages.Account
                 // 1. create connection to database
             
 
-                using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
+                using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString())) // conntection
                 {
                     // 2. create sql query to insert
                     string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword, SystemUserProfileImage) VALUES (@UserName, @FirstName, @LastName, @Email, @Password, @ProfileImage)";
