@@ -1,10 +1,11 @@
 using GameShelf_Web.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient; //sql
 using GameShelf_Business;
 namespace GameShelf_Web.Pages.Account
 {
+    // testing
     public class RegisterModel : PageModel
     {
         [BindProperty]
@@ -27,7 +28,7 @@ namespace GameShelf_Web.Pages.Account
                 {
                     // 2. create sql query to insert
                     string cmdText = "INSERT INTO SystemUser (SystemUserUserName, SystemUserFirstName, SystemUserLastName, SystemUserEmail, SystemUserPassword, SystemUserProfileImage) VALUES (@UserName, @FirstName, @LastName, @Email, @Password, @ProfileImage)";
-                    SqlCommand command = new SqlCommand(cmdText, connection);
+                    SqlCommand command = new SqlCommand(cmdText, connection); // build connection
                     command.Parameters.AddWithValue("@UserName", NewUser.UserName);
                     command.Parameters.AddWithValue("@FirstName", NewUser.FirstName);
                     command.Parameters.AddWithValue("@LastName", NewUser.LastName);
