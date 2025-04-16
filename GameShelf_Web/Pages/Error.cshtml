@@ -1,24 +1,33 @@
-﻿
-@page
-@model ErrorModel
+﻿@page                              // Declares this Razor file as a page
+@model ErrorModel                  // Sets the model type for the view
+
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Error";  // Sets the page title
 }
 
+<!-- Main error heading -->
 <h1 class="text-danger">Error.</h1>
+
+<!-- Subheading for the error -->
 <h2 class="text-danger">An error occurred while processing your request.</h2>
 
+<!-- Conditionally show the request ID if available -->
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code> <!-- Displays the request ID for debugging -->
     </p>
 }
 
+<!-- Info section about development mode -->
 <h3>Development Mode</h3>
+
+<!-- Explains how development mode shows detailed errors -->
 <p>
     Swapping to the <strong>Development</strong> environment displays detailed information about the error that occurred.
 </p>
+
+<!-- Warning about exposing sensitive information in production -->
 <p>
     <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
     It can result in displaying sensitive information from exceptions to end users.
