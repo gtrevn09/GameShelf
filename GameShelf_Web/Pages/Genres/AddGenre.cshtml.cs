@@ -12,14 +12,15 @@ namespace GameShelf_Web.Pages.Genres
     {
         [BindProperty]
         public Genre NewGenre { get; set; } = new Genre();
+
         public void OnGet()
         {
         }
+
         public IActionResult OnPost()
         {
             if (ModelState.IsValid)
             {
-                // Here you would typically save the new genre to the database
                 try
                 {
                     using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -33,14 +34,13 @@ namespace GameShelf_Web.Pages.Genres
                         }
                     }
                     return RedirectToPage("GenreList");
-                } 
+                }
                 catch
                 {
                     throw;
-                }   
+                }
             }
             return Page();
         }
-
     }
 }

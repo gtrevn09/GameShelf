@@ -11,6 +11,5 @@ namespace GameShelf_Web.Model
         [StringLength(50, ErrorMessage = "Genre name cannot exceed 50 characters.")]
         [Display(Name = "Genre Name")]
         public string GenreName { get; set; } = string.Empty;
-
     }
 }

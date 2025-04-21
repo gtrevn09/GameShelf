@@ -1,11 +1,13 @@
 using GameShelf_Business;
 using GameShelf_Web.Model;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Developers
 {
+    [Authorize]
     public class DeveloperListModel : PageModel
     {
         public List<Developer> DeveloperList { get; set; } = new List<Developer>();
