@@ -1,0 +1,26 @@
+﻿@page
+@model GameShelf_Web.Pages.Genres.EditGenreModel
+@{
+}
+<div class="mainBackground">
+    <div class="row my-2">
+        <div class="col-12 text-center">
+            <label class="form-label fs-1 header-register">Edit Genre</label>
+        </div>
+    </div>
+    <form method="post">
+        <div class="row my-2">
+            <div class="col-4">
+                <label asp-for="CurrentGenre.GenreName" class="form-label"></label>
+            </div>
+            <div class="col-12">
+                <input asp-for="CurrentGenre.GenreName" type="text" class="form-control" />
+                <span asp-validation-for="CurrentGenre.GenreName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-12">
+                <button type="submit" class="form-control btnUser btn-primary">Edit Genre</button>
+            </div>
+        </div>
+    </form>
