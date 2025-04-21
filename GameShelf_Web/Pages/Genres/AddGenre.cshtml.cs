@@ -1,11 +1,13 @@
 using GameShelf_Business;
 using GameShelf_Web.Model;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Genres
 {
+    [Authorize]
     public class AddGenreModel : PageModel
     {
         [BindProperty]
