@@ -1,0 +1,32 @@
+﻿@page
+@model GameShelf_Web.Pages.Genres.AddGenreModel
+@{
+    <div class="mainBackground">
+        <div class="row my-2">
+            <div class="col-12 text-center">
+                <label class="form-label fs-1 header-register">Add Genre</label>
+            </div>
+        </div>
+        <form method="post">
+            <!-- Game Title Section -->
+            <div class="row my-2">
+                <div class="col-4">
+                    <label asp-for="NewGenre.GenreName" class="form-label"></label>
+                </div>
+                <div class="col-12">
+                    <input asp-for="NewGenre.GenreName" type="text" class="form-control" />
+                    <span asp-validation-for="NewGenre.GenreName" class="text-danger"></span>
+                </div>
+            </div>
+
+           
+
+            <!-- Submit Button -->
+            <div class="row my-2">
+                <div class="col-12">
+                    <button type="submit" class="form-control btnUser btn-primary">Add Genre</button>
+                </div>
+            </div>
+        </form>
+    </div>
+}
