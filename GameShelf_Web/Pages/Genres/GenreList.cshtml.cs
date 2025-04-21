@@ -9,6 +9,7 @@ namespace GameShelf_Web.Pages.Genres
     public class GenreListModel : PageModel
     {
         public List<Genre> GenreList { get; set; } = new List<Genre>();
+
         public void OnGet()
         {
             PopulateGenreList();
@@ -43,7 +44,17 @@ namespace GameShelf_Web.Pages.Genres
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
-                    string sql = "SELECT GenreID, GenreName FROM Genre ORDER BY GenreName";
+
+                    string sql = @"
+                        SELECT 
+                            g.GenreID, 
+                            g.GenreName, 
+                            COUNT(gg.GameID) AS GameCount
+                        FROM Genre g
+                        LEFT JOIN GameGenre gg ON g.GenreID = gg.GenreID
+                        GROUP BY g.GenreID, g.GenreName
+                        ORDER BY g.GenreName";
+
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -53,7 +64,8 @@ namespace GameShelf_Web.Pages.Genres
                                 Genre genre = new Genre
                                 {
                                     GenreID = reader.GetInt32(0),
-                                    GenreName = reader.GetString(1)
+                                    GenreName = reader.GetString(1),
+                                    GameCount = reader.GetInt32(2)
                                 };
                                 GenreList.Add(genre);
                             }
@@ -65,7 +77,6 @@ namespace GameShelf_Web.Pages.Genres
             {
                 throw;
             }
-
         }
     }
 }
