@@ -13,7 +13,8 @@
 		<a asp-page="AddGenre" class="btn btn-primary fw-bold px-4 py-2">+ Add Genre</a>
 	</div>
 </div>
-	<table class="table table-striped">
+
+<table class="table table-striped">
 	<thead>
 		<tr>
 			<th>Genre Name</th>
@@ -23,13 +24,19 @@
 	<tbody>
 		@foreach (var genre in Model.GenreList)
 		{
-			<tr>
-				<td>@genre.GenreName</td>
-				<td>
-					<a asp-page="./EditGenre" asp-route-id="@genre.GenreID" class="btn btn-primary">Edit</a>
-					<a asp-page="./DeleteGenre" asp-route-id="@genre.GenreID" class="btn btn-danger">Delete</a>
-				</td>
-			</tr>
+				<tr>
+					<td>@genre.GenreName</td>
+					<td>
+						<a asp-page="./EditGenre" asp-route-id="@genre.GenreID" class="btn btn-primary" aria-label="Edit @genre.GenreName">Edit</a>
+						<form method="post" asp-page-handler="Delete" asp-route-id="@genre.GenreID" class="d-inline">
+							<button type="submit" class="btn btn-danger" 
+									onclick="return confirm('Are you sure you want to delete this genre? This action cannot be undone.');" 
+									aria-label="Delete @genre.GenreName">
+								Delete
+							</button>
+						</form>
+					</td>
+				</tr>
 		}
 	</tbody>
-	</table>
+</table>

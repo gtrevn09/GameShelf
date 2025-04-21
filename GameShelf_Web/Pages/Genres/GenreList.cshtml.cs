@@ -14,6 +14,28 @@ namespace GameShelf_Web.Pages.Genres
             PopulateGenreList();
         }
 
+        public IActionResult OnPostDelete(int id)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+                {
+                    conn.Open();
+                    string sql = "DELETE FROM Genre WHERE GenreID = @GenreID";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@GenreID", id);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                return RedirectToPage("GenreList");
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
         private void PopulateGenreList()
         {
             try
