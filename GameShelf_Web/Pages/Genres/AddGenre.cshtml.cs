@@ -8,6 +8,7 @@ namespace GameShelf_Web.Pages.Genres
 {
     public class AddGenreModel : PageModel
     {
+        [BindProperty]
         public Genre NewGenre { get; set; } = new Genre();
         public void OnGet()
         {
