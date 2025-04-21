@@ -1,0 +1,35 @@
+﻿@page
+@model GameShelf_Web.Pages.Genres.GenreListModel
+@{
+}
+<div class="row text-center">
+	<div class="col-12">
+		<label class="fs-1 header-profile">Genre List</label>
+	</div>
+</div>
+
+<div class="row mt-1 mb-3">
+	<div class="col-12 d-flex align-items-center">
+		<a asp-page="AddGenre" class="btn btn-primary fw-bold px-4 py-2">+ Add Genre</a>
+	</div>
+</div>
+	<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Genre Name</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var genre in Model.GenreList)
+		{
+			<tr>
+				<td>@genre.GenreName</td>
+				<td>
+					<a asp-page="./EditGenre" asp-route-id="@genre.GenreID" class="btn btn-primary">Edit</a>
+					<a asp-page="./DeleteGenre" asp-route-id="@genre.GenreID" class="btn btn-danger">Delete</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+	</table>
