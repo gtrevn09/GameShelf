@@ -84,15 +84,28 @@ namespace GameShelf_Web.Pages.Games
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
-                //delete game from datatbase
-                string cmdText = "DELETE FROM Game WHERE GameID = @GameID";
-                SqlCommand cmd = new SqlCommand(cmdText, conn);
-                cmd.Parameters.AddWithValue("@GameID", GameID);
                 conn.Open();
-                cmd.ExecuteNonQuery();
+
+                // Step 1: Remove linked genres first
+                string deleteGenres = "DELETE FROM GameGenre WHERE GameID = @GameID";
+                using (SqlCommand cmd1 = new SqlCommand(deleteGenres, conn))
+                {
+                    cmd1.Parameters.AddWithValue("@GameID", GameID);
+                    cmd1.ExecuteNonQuery();
+                }
+
+                // Step 2: Now delete the game itself
+                string deleteGame = "DELETE FROM Game WHERE GameID = @GameID";
+                using (SqlCommand cmd2 = new SqlCommand(deleteGame, conn))
+                {
+                    cmd2.Parameters.AddWithValue("@GameID", GameID);
+                    cmd2.ExecuteNonQuery();
+                }
             }
-            PopulateGameList();
+
+            PopulateGameList(); // optional if you don't rely on RedirectToPage
             return RedirectToPage("BrowseGames");
         }
+
     }
 }
