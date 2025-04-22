@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Platforms
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class EditPlatformModel : PageModel
     {
         [BindProperty]

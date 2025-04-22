@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Genres
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AddGenreModel : PageModel
     {
         [BindProperty]

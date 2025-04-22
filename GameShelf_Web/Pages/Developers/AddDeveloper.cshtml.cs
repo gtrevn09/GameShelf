@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Developers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AddDeveloperModel : PageModel
     {
         [BindProperty]

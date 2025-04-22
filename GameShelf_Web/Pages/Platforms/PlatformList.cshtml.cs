@@ -7,7 +7,6 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Platforms
 {
-    [Authorize]
     public class PlatformListModel : PageModel
     {
         public List<Platform> PlatformList { get; set; } = new List<Platform>();
@@ -21,6 +20,10 @@ namespace GameShelf_Web.Pages.Platforms
         {
             try
             {
+                if (!User.IsInRole("Admin"))
+                {
+                    return RedirectToPage("PlatformList");
+                }
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();

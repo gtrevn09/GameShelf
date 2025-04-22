@@ -7,7 +7,6 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Genres
 {
-    [Authorize]
     public class GenreListModel : PageModel
     {
         public List<Genre> GenreList { get; set; } = new List<Genre>();
@@ -21,6 +20,10 @@ namespace GameShelf_Web.Pages.Genres
         {
             try
             {
+                if (!User.IsInRole("Admin"))
+                {
+                    return RedirectToPage("/Genres/GenreList");
+                }
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();

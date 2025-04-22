@@ -7,10 +7,12 @@ using Microsoft.Data.SqlClient;
 
 namespace GameShelf_Web.Pages.Developers
 {
-    [Authorize]
     public class DeveloperListModel : PageModel
     {
         public List<Developer> DeveloperList { get; set; } = new List<Developer>();
+
+        [TempData]
+        public string? AccessDeniedMessage { get; set; }
 
         public void OnGet()
         {
@@ -21,6 +23,10 @@ namespace GameShelf_Web.Pages.Developers
         {
             try
             {
+                if (!User.IsInRole("Admin"))
+                {
+                    return RedirectToPage("DeveloperList");
+                }
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
