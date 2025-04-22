@@ -33,6 +33,6 @@ namespace GameShelf_Web.Model
         [Display(Name = "Platform")]
         [Required(ErrorMessage = "Platform is required.")]
         [Range(1, int.MaxValue, ErrorMessage = "Please select a platform.")]
-        public int PlatformID { get; set; } // PlatformID added here
+        public int PlatformID { get; set; } 
     }
 }

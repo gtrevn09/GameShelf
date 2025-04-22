@@ -21,6 +21,8 @@ namespace GameShelf_Web.Pages.Games
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
+                conn.Open();
+                Console.WriteLine("Connected to DB: " + conn.DataSource + " / " + conn.Database);
                 // Joining tables to get all the information about the game
                 string cmdText = "SELECT g.GameID, g.GameTitle, g.GameSummary AS GameDescription, g.GameCoverImage, " +
                                  "p.PublisherName, d.DeveloperName, pl.PlatformName, pl.PlatformID " + // Added PlatformID
