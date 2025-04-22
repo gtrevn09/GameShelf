@@ -20,6 +20,8 @@ namespace GameShelf_Web.Model
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Password is required.")]
+        [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{10,}$",
+            ErrorMessage = "Password must be at least 10 characters long, contain a number, and use both upper- and lowercase letters.")]
         public string Password { get; set; }
 
         [Display(Name = "Confirm Password")]

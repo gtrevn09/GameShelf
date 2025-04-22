@@ -1,0 +1,84 @@
+using GameShelf_Business;
+using GameShelf_Web.Model;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Data.SqlClient;
+
+namespace GameShelf_Web.Pages.Developers
+{
+    [Authorize]
+    public class DeveloperListModel : PageModel
+    {
+        public List<Developer> DeveloperList { get; set; } = new List<Developer>();
+
+        public void OnGet()
+        {
+            PopulateDeveloperList();
+        }
+
+        public IActionResult OnPostDelete(int id)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+                {
+                    conn.Open();
+                    string sql = "DELETE FROM Developer WHERE DeveloperID = @DeveloperID";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@DeveloperID", id);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                return RedirectToPage("DeveloperList");
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        private void PopulateDeveloperList()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
+                {
+                    conn.Open();
+
+                    string sql = @"
+                        SELECT 
+                            d.DeveloperID, 
+                            d.DeveloperName, 
+                            COUNT(g.GameID) AS GameCount
+                        FROM Developer d
+                        LEFT JOIN Game g ON d.DeveloperID = g.DeveloperID
+                        GROUP BY d.DeveloperID, d.DeveloperName
+                        ORDER BY d.DeveloperName";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Developer developer = new Developer
+                                {
+                                    DeveloperID = reader.GetInt32(0),
+                                    DeveloperName = reader.GetString(1),
+                                    DeveloperCount = reader.GetInt32(2)
+                                };
+                                DeveloperList.Add(developer);
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+        }
+    }
+}

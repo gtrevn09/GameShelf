@@ -12,53 +12,44 @@ namespace GameShelf_Web.Pages.Games
     [BindProperties]
     public class AddGameModel : PageModel
     {
-        // Holds the data for the new game being added
         public Game NewGame { get; set; }
 
-        // Lists to populate the drop-down menus for developers, publishers, and platforms
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); 
+        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>();
 
-        // List of available genres and a list of selected genre IDs
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
         public List<int> SelectedGenreIDs { get; set; } = new List<int>();
 
-        // Populates drop-down lists when the page is first loaded
         public void OnGet()
         {
             PopulateDeveloperList();
             PopulatePublisherList();
             PopulateGenreList();
-            PopulatePlatformList(); 
+            PopulatePlatformList();
         }
 
-        // Handles submission of the Add Game form
         public IActionResult OnPost()
         {
-            // Checks if the form data is valid before proceeding
             if (ModelState.IsValid)
             {
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
-                    // SQL query to insert the game data and retrieve the newly inserted game ID
                     string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID, PlatformID) " +
                                  "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID, @PlatformID); SELECT SCOPE_IDENTITY();";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
-                    // Binding user input to SQL command parameters to prevent SQL injection
                     cmd.Parameters.AddWithValue("@GameTitle", NewGame.GameTitle);
                     cmd.Parameters.AddWithValue("@GameSummary", NewGame.GameSummary);
                     cmd.Parameters.AddWithValue("@GameCoverImage", NewGame.GameCoverImage);
                     cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
                     cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
                     cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
-                    cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID); 
+                    cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID);
 
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
 
-                    // Loop through each selected genre ID and add a record linking the game to its genres
                     for (int i = 0; i < SelectedGenreIDs.Count; i++)
                     {
                         string sqlGenre = "INSERT INTO GameGenre (GameID, GenreID) VALUES (@GameID, @GenreID)";
@@ -68,21 +59,19 @@ namespace GameShelf_Web.Pages.Games
                         cmdGenre.ExecuteNonQuery();
                     }
                 }
-                // Redirects to the BrowseGames page upon successful submission
                 return RedirectToPage("/Games/BrowseGames");
             }
             else
             {
-                // Reloads the drop-down lists if the form submission fails validation
+                // Always repopulate dropdowns and checkboxes after failed post
                 PopulateDeveloperList();
                 PopulatePublisherList();
                 PopulateGenreList();
-                PopulatePlatformList(); 
+                PopulatePlatformList();
                 return Page();
             }
         }
 
-        // Retrieves the list of developers from the database and populates the Developers list
         private void PopulateDeveloperList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -91,25 +80,24 @@ namespace GameShelf_Web.Pages.Games
                 string sql = "SELECT DeveloperID, DeveloperName FROM Developer";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
+
+                while (reader.Read())
                 {
-                    while (reader.Read())
+                    Developers.Add(new SelectListItem
                     {
-                        var developer = new SelectListItem();
-                        developer.Value = reader["DeveloperID"].ToString();
-                        developer.Text = reader["DeveloperName"].ToString();
-                        Developers.Add(developer);
-                    }
-                    // Adds a default option to prompt the user to select a developer
-                    var defaultDeveloper = new SelectListItem();
-                    defaultDeveloper.Value = "0";
-                    defaultDeveloper.Text = "-Select a Developer-";
-                    Developers.Insert(0, defaultDeveloper);
+                        Value = reader["DeveloperID"].ToString(),
+                        Text = reader["DeveloperName"].ToString()
+                    });
                 }
+
+                Developers.Insert(0, new SelectListItem
+                {
+                    Value = "0",
+                    Text = "-Select a Developer-"
+                });
             }
         }
 
-        // Retrieves the list of publishers from the database and populates the Publishers list
         private void PopulatePublisherList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -118,48 +106,47 @@ namespace GameShelf_Web.Pages.Games
                 string sql = "SELECT PublisherID, PublisherName FROM Publisher";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
+
+                while (reader.Read())
                 {
-                    while (reader.Read())
+                    Publishers.Add(new SelectListItem
                     {
-                        var publisher = new SelectListItem();
-                        publisher.Value = reader["PublisherID"].ToString();
-                        publisher.Text = reader["PublisherName"].ToString();
-                        Publishers.Add(publisher);
-                    }
-                    // Adds a default option to prompt the user to select a publisher
-                    var defaultPublisher = new SelectListItem();
-                    defaultPublisher.Value = "0";
-                    defaultPublisher.Text = "-Select a Publisher-";
-                    Publishers.Insert(0, defaultPublisher);
+                        Value = reader["PublisherID"].ToString(),
+                        Text = reader["PublisherName"].ToString()
+                    });
                 }
+
+                Publishers.Insert(0, new SelectListItem
+                {
+                    Value = "0",
+                    Text = "-Select a Publisher-"
+                });
             }
         }
 
-        // Retrieves a list of genres from the database and populates the Genres list
         private void PopulateGenreList()
         {
+            Genres = new List<GenreInfo>(); // Ensure fresh list every time
+
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
                 conn.Open();
                 string sql = "SELECT GenreID, GenreName FROM Genre";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
+
+                while (reader.Read())
                 {
-                    while (reader.Read())
+                    Genres.Add(new GenreInfo
                     {
-                        var genre = new GenreInfo();
-                        genre.GenreID = int.Parse(reader["GenreID"].ToString());
-                        genre.GenreName = reader["GenreName"].ToString();
-                        genre.IsSelected = false;
-                        Genres.Add(genre);
-                    }
+                        GenreID = int.Parse(reader["GenreID"].ToString()),
+                        GenreName = reader["GenreName"].ToString(),
+                        IsSelected = false
+                    });
                 }
             }
         }
 
-        // Retrieves the list of platforms from the database and populates the Platforms list
         private void PopulatePlatformList()
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
@@ -168,26 +155,25 @@ namespace GameShelf_Web.Pages.Games
                 string sql = "SELECT PlatformID, PlatformName FROM Platform";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
+
+                while (reader.Read())
                 {
-                    while (reader.Read())
+                    Platforms.Add(new SelectListItem
                     {
-                        var platform = new SelectListItem();
-                        platform.Value = reader["PlatformID"].ToString();
-                        platform.Text = reader["PlatformName"].ToString();
-                        Platforms.Add(platform);
-                    }
-                    // Adds a default option to prompt the user to select a platform
-                    var defaultPlatform = new SelectListItem();
-                    defaultPlatform.Value = "0";
-                    defaultPlatform.Text = "-Select a Platform-";
-                    Platforms.Insert(0, defaultPlatform);
+                        Value = reader["PlatformID"].ToString(),
+                        Text = reader["PlatformName"].ToString()
+                    });
                 }
+
+                Platforms.Insert(0, new SelectListItem
+                {
+                    Value = "0",
+                    Text = "-Select a Platform-"
+                });
             }
         }
     }
 
-    // GenreInfo class to hold genre information
     public class GenreInfo
     {
         public int GenreID { get; set; }
