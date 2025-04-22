@@ -6,7 +6,7 @@
     <Name>GameShelf_DB</Name>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
-    <ProjectGuid>{0cd2f71b-c1aa-4b51-b171-51c7e9b86c73}</ProjectGuid>
+    <ProjectGuid>{d2d74e17-fbe0-4428-ba59-0b0353c9761f}</ProjectGuid>
     <DSP>Microsoft.Data.Tools.Schema.Sql.Sql150DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
@@ -62,23 +62,24 @@
     <Folder Include="dbo\Tables\" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Tables\Genre.sql" />
-    <Build Include="dbo\Tables\GameGenre.sql" />
-    <Build Include="dbo\Tables\GameConsole.sql" />
-    <Build Include="dbo\Tables\Platform.sql" />
-    <Build Include="dbo\Tables\Game.sql" />
-    <Build Include="dbo\Tables\SystemUser.sql" />
-    <Build Include="dbo\Tables\UserList.sql" />
-    <Build Include="dbo\Tables\UserWishList.sql" />
     <Build Include="dbo\Tables\Console.sql" />
     <Build Include="dbo\Tables\Developer.sql" />
-    <Build Include="dbo\Tables\UserListGame.sql" />
-    <Build Include="dbo\Tables\SystemUserWishList.sql" />
-    <Build Include="dbo\Tables\SystemUserReview.sql" />
-    <Build Include="dbo\Tables\SystemUserList.sql" />
-    <Build Include="dbo\Tables\Review.sql" />
-    <Build Include="dbo\Tables\Publisher.sql" />
+    <Build Include="dbo\Tables\Game.sql" />
+    <Build Include="dbo\Tables\GameConsole.sql" />
+    <Build Include="dbo\Tables\GameGenre.sql" />
     <Build Include="dbo\Tables\GameReview.sql" />
+    <Build Include="dbo\Tables\Genre.sql" />
+    <Build Include="dbo\Tables\Platform.sql" />
+    <Build Include="dbo\Tables\Publisher.sql" />
+    <Build Include="dbo\Tables\Review.sql" />
+    <Build Include="dbo\Tables\SystemUser.sql" />
+    <Build Include="dbo\Tables\SystemUserList.sql" />
+    <Build Include="dbo\Tables\SystemUserReview.sql" />
+    <Build Include="dbo\Tables\SystemUserWishList.sql" />
+    <Build Include="dbo\Tables\UserList.sql" />
+    <Build Include="dbo\Tables\UserListGame.sql" />
+    <Build Include="dbo\Tables\UserWishList.sql" />
+    <Build Include="dbo\Tables\UserType.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="Data-import.sql" />

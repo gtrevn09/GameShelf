@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GameShelf_Business\GameShelf_Business.csproj" />
-    <ProjectReference Include="..\GameShelf_DB\GameShelf_DB.sqlproj" />
   </ItemGroup>
 
 </Project>

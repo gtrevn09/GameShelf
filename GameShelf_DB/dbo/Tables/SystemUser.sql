@@ -7,6 +7,8 @@
     [SystemUserEmail]        NVARCHAR (200) NOT NULL,
     [SystemUserPassword]     NVARCHAR (100) NOT NULL,
     [LastLoginTime]          DATETIME       NULL,
-    CONSTRAINT [PK_SystemUser] PRIMARY KEY CLUSTERED ([SystemUserID] ASC)
+    [UserTypeID]             INT            NULL,
+    CONSTRAINT [PK_SystemUser] PRIMARY KEY CLUSTERED ([SystemUserID] ASC),
+    CONSTRAINT [FK_SystemUser_UserType] FOREIGN KEY ([UserTypeID]) REFERENCES [dbo].[UserType] ([UserTypeID])
 );
 

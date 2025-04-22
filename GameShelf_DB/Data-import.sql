@@ -1,4 +1,16 @@
-﻿SET IDENTITY_INSERT [dbo].[Platform] ON 
+﻿/*
+Post-Deployment Script Template							
+--------------------------------------------------------------------------------------
+ This file contains SQL statements that will be appended to the build script.		
+ Use SQLCMD syntax to include a file in the post-deployment script.			
+ Example:      :r .\myfile.sql								
+ Use SQLCMD syntax to reference a variable in the post-deployment script.		
+ Example:      :setvar TableName MyTable							
+               SELECT * FROM [$(TableName)]					
+--------------------------------------------------------------------------------------
+*/
+
+SET IDENTITY_INSERT [dbo].[Platform] ON 
 GO
 INSERT [dbo].[Platform] ([PlatformID], [PlatformName], [PlatformManufacturer], [PlatformYearFounded]) VALUES (1, N'PlayStation', N'Sony', 1994)
 GO
@@ -113,6 +125,8 @@ GO
 INSERT [dbo].[Game] ([GameID], [GameTitle], [GameSummary], [GameCoverImage], [DateAdded], [DeveloperID], [PublisherID], [PlatformID]) VALUES (1009, N'Spyro', N'The Spyro series is a collection of platform games featuring Spyro, a bold purple dragon, on adventures to save his world from various villains. The games are known for their vibrant 3D worlds, playful enemies, and engaging gameplay, starting with Spyro the Dragon in 1998
 ', N'https://th.bing.com/th/id/R.b6c90b2d22367f5850bcfd2629a36665?rik=%2bSXGUl1cTY9NhA&riu=http%3a%2f%2ffc07.deviantart.net%2ffs70%2fi%2f2013%2f047%2f0%2fa%2fspyro_1_front_by_maxvlasov-d5v68v5.jpg&ehk=zl0K91jJxOwSUTdvOeVKoucERy2%2b97G%2fN0GtH5kN1cQ%3d&risl=&pid=ImgRaw&r=0', CAST(N'2025-04-14T11:00:47.517' AS DateTime), 5, 4, 2)
 GO
+INSERT [dbo].[Game] ([GameID], [GameTitle], [GameSummary], [GameCoverImage], [DateAdded], [DeveloperID], [PublisherID], [PlatformID]) VALUES (1010, N'Rimworld', N'RimWorld is a construction and management simulation video game developed by Canadian game designer Tynan Sylvester and published by Ludeon Studios.', N'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/294100/header.jpg?t=1734154189', CAST(N'2025-04-14T15:06:29.140' AS DateTime), 8, 7, 1)
+GO
 SET IDENTITY_INSERT [dbo].[Game] OFF
 GO
 SET IDENTITY_INSERT [dbo].[Genre] ON 
@@ -177,15 +191,22 @@ INSERT [dbo].[GameGenre] ([GameID], [GenreID]) VALUES (1009, 1)
 GO
 INSERT [dbo].[GameGenre] ([GameID], [GenreID]) VALUES (1009, 2)
 GO
+INSERT [dbo].[GameGenre] ([GameID], [GenreID]) VALUES (1010, 1)
+GO
+INSERT [dbo].[UserType] ([UserTypeID], [UserTypeName]) VALUES (1, N'Admin')
+GO
+INSERT [dbo].[UserType] ([UserTypeID], [UserTypeName]) VALUES (2, N'Regular User')
+GO
 SET IDENTITY_INSERT [dbo].[SystemUser] ON 
 GO
-INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime]) VALUES (6, N'vaydnn                                            ', N'Hamza', N'Quadri', N'default.png', N'hamza.quadri15@hotmail.com', N'$2a$11$9BNEpbKtjNuyoJa1C5q/2.PXDvQLkDCdNrqx1DHrFOFl4a3XKPXa6', CAST(N'2025-04-07T15:34:44.777' AS DateTime))
+INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime], [UserTypeID]) VALUES (6, N'vaydnn                                            ', N'Hamza', N'Quadri', N'default.png', N'hamza.quadri15@hotmail.com', N'$2a$11$9BNEpbKtjNuyoJa1C5q/2.PXDvQLkDCdNrqx1DHrFOFl4a3XKPXa6', CAST(N'2025-04-22T10:58:20.217' AS DateTime), 1)
 GO
-INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime]) VALUES (1005, N'JohnDoe23                                         ', N'John', N'Doe', N'default.png', N'john.doe@gmail.com', N'$2a$11$XvCekaDO7Tl.GkJldl1Xv.uGBoXU/1l5114Ww3BbMrkRUCt7deYke', CAST(N'2025-04-06T12:19:22.697' AS DateTime))
+INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime], [UserTypeID]) VALUES (1005, N'JohnDoe23                                         ', N'John', N'Doe', N'default.png', N'john.doe@gmail.com', N'$2a$11$XvCekaDO7Tl.GkJldl1Xv.uGBoXU/1l5114Ww3BbMrkRUCt7deYke', CAST(N'2025-04-06T12:19:22.697' AS DateTime), 2)
 GO
-INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime]) VALUES (2005, N'JohnDoe                                           ', N'John', N'Doe', N'default.png', N'johndoe@gmail.com', N'$2a$11$lyR341cBRC/EFprwgniZxOjUctttyhas6UNfhThl4yjGxy8Jj7eRi', CAST(N'2025-04-07T15:37:45.183' AS DateTime))
+INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime], [UserTypeID]) VALUES (2005, N'JohnDoe                                           ', N'John', N'Doe', N'default.png', N'johndoe@gmail.com', N'$2a$11$lyR341cBRC/EFprwgniZxOjUctttyhas6UNfhThl4yjGxy8Jj7eRi', CAST(N'2025-04-07T15:37:45.183' AS DateTime), 2)
 GO
-INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime]) VALUES (3005, N'gtrevn09                                          ', N'Gage', N'Trevino', N'default.png', N'gtrevn@yahoo.com', N'$2a$11$aLIT6fba3z2Qnh8nI09wgO9KFQ1.BSw5SM2B3ZT3zzTTnwmTo6XkC', CAST(N'2025-04-14T11:42:55.933' AS DateTime))
+INSERT [dbo].[SystemUser] ([SystemUserID], [SystemUserUserName], [SystemUserFirstName], [SystemUserLastName], [SystemUserProfileImage], [SystemUserEmail], [SystemUserPassword], [LastLoginTime], [UserTypeID]) VALUES (3005, N'gtrevn09                                          ', N'Gage', N'Trevino', N'default.png', N'gtrevn@yahoo.com', N'$2a$11$aLIT6fba3z2Qnh8nI09wgO9KFQ1.BSw5SM2B3ZT3zzTTnwmTo6XkC', CAST(N'2025-04-14T11:42:55.933' AS DateTime), 1)
 GO
 SET IDENTITY_INSERT [dbo].[SystemUser] OFF
 GO
+
