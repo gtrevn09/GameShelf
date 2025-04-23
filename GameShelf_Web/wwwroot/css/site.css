@@ -87,4 +87,46 @@ body {
     color: white;
     border-radius: 8px;
 }
+/* Style landing page background */
+.landing-background {
+    background-image: url('https://i.redd.it/7tocjjxu5c6c1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 100vw; 
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Style landing page intro message */
+.website-title-blue {
+    color: deepskyblue;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.6); 
+    padding: 20px 40px;
+    border-radius: 8px;
+    display: inline-block;
+}
+/* Full wrapper for landing background */
+.landing-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Side fade overlay for better readability */
+.side-fade-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+
 
