@@ -32,7 +32,6 @@ namespace GameShelf_Web.Pages.Platforms
                 {
                     conn.Open();
 
-                    // Check if any games are linked to this platform
                     string checkSql = "SELECT COUNT(*) FROM Game WHERE PlatformID = @PlatformID";
                     using (SqlCommand checkCmd = new SqlCommand(checkSql, conn))
                     {
@@ -46,7 +45,6 @@ namespace GameShelf_Web.Pages.Platforms
                         }
                     }
 
-                    // Safe to delete
                     string deleteSql = "DELETE FROM Platform WHERE PlatformID = @PlatformID";
                     using (SqlCommand deleteCmd = new SqlCommand(deleteSql, conn))
                     {
