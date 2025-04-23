@@ -15,10 +15,9 @@ namespace GameShelf_Web.Pages.Games
         // Holds the data for the game being edited
         public Game CurrentGame { get; set; }
 
-        // Lists to populate the drop-down menus for developers, publishers, and platforms
+        // Lists to populate the drop-down menus for developers and platforms
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>(); 
+        public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>();
 
         // List of available genres and a list of selected genre IDs
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
@@ -29,7 +28,6 @@ namespace GameShelf_Web.Pages.Games
             // Populate lists
             PopulateGameDetails(id);
             PopulateDeveloperList();
-            PopulatePublisherList();
             PopulatePlatformList();
             SelectedGenreIDs = PopulateSelectedGenreIDS(id);
             PopulateGenreList();
@@ -41,7 +39,6 @@ namespace GameShelf_Web.Pages.Games
             {
                 // Repopulate lists so the page reloads correctly if model state is invalid
                 PopulateDeveloperList();
-                PopulatePublisherList();
                 PopulatePlatformList();
                 PopulateGenreList();
                 return Page();
@@ -57,7 +54,6 @@ namespace GameShelf_Web.Pages.Games
                                         GameSummary = @GameSummary,
                                         GameCoverImage = @GameCoverImage,
                                         DeveloperID = @DeveloperID,
-                                        PublisherID = @PublisherID,
                                         PlatformID = @PlatformID
                                      WHERE GameID = @GameID";
 
@@ -67,7 +63,6 @@ namespace GameShelf_Web.Pages.Games
                 updateCmd.Parameters.AddWithValue("@GameSummary", CurrentGame.GameSummary);
                 updateCmd.Parameters.AddWithValue("@GameCoverImage", CurrentGame.GameCoverImage);
                 updateCmd.Parameters.AddWithValue("@DeveloperID", CurrentGame.DeveloperID);
-                updateCmd.Parameters.AddWithValue("@PublisherID", CurrentGame.PublisherID);
                 updateCmd.Parameters.AddWithValue("@PlatformID", CurrentGame.PlatformID);
                 updateCmd.ExecuteNonQuery();
 
@@ -114,7 +109,7 @@ namespace GameShelf_Web.Pages.Games
         {
             using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
-                string query = "SELECT GameID, GameTitle, GameSummary, GameCoverImage, DeveloperID, PublisherID, PlatformID " +
+                string query = "SELECT GameID, GameTitle, GameSummary, GameCoverImage, DeveloperID, PlatformID " +
                                "FROM Game WHERE GameID = @GameID";
                 SqlCommand cmd = new SqlCommand(query, connection);
                 cmd.Parameters.AddWithValue("@GameID", id);
@@ -131,8 +126,7 @@ namespace GameShelf_Web.Pages.Games
                             GameSummary = reader.GetString(2),
                             GameCoverImage = reader.GetString(3),
                             DeveloperID = reader.GetInt32(4),
-                            PublisherID = reader.GetInt32(5),
-                            PlatformID = reader.GetInt32(6)
+                            PlatformID = reader.GetInt32(5)
                         };
                     }
                 }
@@ -159,44 +153,12 @@ namespace GameShelf_Web.Pages.Games
                         };
                         Developers.Add(developer);
                     }
-                    // Adds a default option to prompt the user to select a developer
                     var defaultDeveloper = new SelectListItem
                     {
                         Value = "0",
                         Text = "-Select a Developer-"
                     };
                     Developers.Insert(0, defaultDeveloper);
-                }
-            }
-        }
-
-        // Retrieves the list of publishers from the database and populates the Publishers list
-        private void PopulatePublisherList()
-        {
-            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
-            {
-                conn.Open();
-                string sql = "SELECT PublisherID, PublisherName FROM Publisher";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
-                    {
-                        var publisher = new SelectListItem
-                        {
-                            Value = reader["PublisherID"].ToString(),
-                            Text = reader["PublisherName"].ToString()
-                        };
-                        Publishers.Add(publisher);
-                    }
-                    // Adds a default option to prompt the user to select a publisher
-                    var defaultPublisher = new SelectListItem
-                    {
-                        Value = "0",
-                        Text = "-Select a Publisher-"
-                    };
-                    Publishers.Insert(0, defaultPublisher);
                 }
             }
         }
@@ -220,18 +182,11 @@ namespace GameShelf_Web.Pages.Games
                             GenreName = reader["GenreName"].ToString()
                         };
                         Genres.Add(genre);
-                        if (SelectedGenreIDs.Contains(genre.GenreID))
-                        {
-                            genre.IsSelected = true; 
-                        }
-                        else
-                        {
-                            genre.IsSelected = false; 
-                        }
+                        genre.IsSelected = SelectedGenreIDs.Contains(genre.GenreID);
                     }
                 }
             }
-        } 
+        }
 
         // Retrieves the list of platforms from the database and populates the Platforms list
         private void PopulatePlatformList()
@@ -253,7 +208,6 @@ namespace GameShelf_Web.Pages.Games
                         };
                         Platforms.Add(platform);
                     }
-                    // Adds a default option to prompt the user to select a platform
                     var defaultPlatform = new SelectListItem
                     {
                         Value = "0",

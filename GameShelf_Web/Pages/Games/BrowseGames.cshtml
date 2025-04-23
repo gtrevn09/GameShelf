@@ -39,9 +39,9 @@
                             <!-- Game Info Section -->
                             <div class="card-body">
                                 <h5 class="card-title">@Game.GameTitle</h5>
-                                <p class="card-text"><strong>Publisher:</strong> @Game.PublisherName</p>
                                 <p class="card-text"><strong>Developer:</strong> @Game.DeveloperName</p>
                                 <p class="card-text"><strong>Platform:</strong> @Game.PlatformName</p>
+                                <p class="card-text"><strong>Genres:</strong> @(string.Join(", ", Game.GenreNames))</p>
                                 <p class="card-text"><strong>Description:</strong> @Game.GameDescription</p>
                             </div>
 

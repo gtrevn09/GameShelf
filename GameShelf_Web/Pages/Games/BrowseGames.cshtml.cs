@@ -21,14 +21,12 @@ namespace GameShelf_Web.Pages.Games
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
-                
                 // Joining tables to get all the information about the game
                 string cmdText = "SELECT g.GameID, g.GameTitle, g.GameSummary AS GameDescription, g.GameCoverImage, " +
-                                 "p.PublisherName, d.DeveloperName, pl.PlatformName, pl.PlatformID " + // Added PlatformID
+                                 "d.DeveloperName, pl.PlatformName, pl.PlatformID " + // Removed PublisherName
                                  "FROM Game AS g " +
                                  "JOIN Developer AS d ON g.DeveloperID = d.DeveloperID " +
-                                 "JOIN Publisher AS p ON g.PublisherID = p.PublisherID " +
-                                 "JOIN Platform AS pl ON g.PlatformID = pl.PlatformID";
+                                 "JOIN Platform AS pl ON g.PlatformID = pl.PlatformID"; // Removed JOIN Publisher
 
                 SqlCommand cmd = new SqlCommand(cmdText, conn);
                 conn.Open();
@@ -45,9 +43,8 @@ namespace GameShelf_Web.Pages.Games
                             GameDescription = reader.GetString(2),
                             GameCoverImage = reader.GetString(3),
                             DeveloperName = reader.GetString(4),
-                            PublisherName = reader.GetString(5),
-                            PlatformName = reader.GetString(6),
-                            PlatformID = reader.GetInt32(7), 
+                            PlatformName = reader.GetString(5),
+                            PlatformID = reader.GetInt32(6),
                             GenreNames = PopulateGameGenres(reader.GetInt32(0)) // Call the method to get genres
                         };
                         GameList.Add(game);

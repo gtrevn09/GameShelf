@@ -15,7 +15,6 @@ namespace GameShelf_Web.Pages.Games
         public Game NewGame { get; set; }
 
         public List<SelectListItem> Developers { get; set; } = new List<SelectListItem>();
-        public List<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
         public List<SelectListItem> Platforms { get; set; } = new List<SelectListItem>();
 
         public List<GenreInfo> Genres { get; set; } = new List<GenreInfo>();
@@ -24,7 +23,6 @@ namespace GameShelf_Web.Pages.Games
         public void OnGet()
         {
             PopulateDeveloperList();
-            PopulatePublisherList();
             PopulateGenreList();
             PopulatePlatformList();
         }
@@ -36,8 +34,8 @@ namespace GameShelf_Web.Pages.Games
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
-                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PublisherID, PlatformID) " +
-                                 "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PublisherID, @PlatformID); SELECT SCOPE_IDENTITY();";
+                    string sql = "INSERT INTO Game (GameTitle, GameSummary, GameCoverImage, DateAdded, DeveloperID, PlatformID) " +
+                                 "VALUES (@GameTitle, @GameSummary, @GameCoverImage, @DateAdded, @DeveloperID, @PlatformID); SELECT SCOPE_IDENTITY();";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     cmd.Parameters.AddWithValue("@GameTitle", NewGame.GameTitle);
@@ -45,7 +43,6 @@ namespace GameShelf_Web.Pages.Games
                     cmd.Parameters.AddWithValue("@GameCoverImage", NewGame.GameCoverImage);
                     cmd.Parameters.AddWithValue("@DateAdded", DateTime.Now);
                     cmd.Parameters.AddWithValue("@DeveloperID", NewGame.DeveloperID);
-                    cmd.Parameters.AddWithValue("@PublisherID", NewGame.PublisherID);
                     cmd.Parameters.AddWithValue("@PlatformID", NewGame.PlatformID);
 
                     int gameID = int.Parse(cmd.ExecuteScalar().ToString());
@@ -65,7 +62,6 @@ namespace GameShelf_Web.Pages.Games
             {
                 // Always repopulate dropdowns and checkboxes after failed post
                 PopulateDeveloperList();
-                PopulatePublisherList();
                 PopulateGenreList();
                 PopulatePlatformList();
                 return Page();
@@ -94,32 +90,6 @@ namespace GameShelf_Web.Pages.Games
                 {
                     Value = "0",
                     Text = "-Select a Developer-"
-                });
-            }
-        }
-
-        private void PopulatePublisherList()
-        {
-            using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
-            {
-                conn.Open();
-                string sql = "SELECT PublisherID, PublisherName FROM Publisher";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                SqlDataReader reader = cmd.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    Publishers.Add(new SelectListItem
-                    {
-                        Value = reader["PublisherID"].ToString(),
-                        Text = reader["PublisherName"].ToString()
-                    });
-                }
-
-                Publishers.Insert(0, new SelectListItem
-                {
-                    Value = "0",
-                    Text = "-Select a Publisher-"
                 });
             }
         }

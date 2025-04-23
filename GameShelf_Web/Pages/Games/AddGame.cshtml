@@ -1,7 +1,7 @@
 ﻿@page
 @model GameShelf_Web.Pages.Games.AddGameModel
 @{
-	//Layout = "_Layout-Authenticated";
+    //Layout = "_Layout-Authenticated";
 }
 
 <div class="mainBackground">
@@ -63,17 +63,6 @@
             <div class="col-12">
                 <select asp-for="NewGame.PlatformID" class="form-control" asp-items="Model.Platforms"></select>
                 <span asp-validation-for="NewGame.PlatformID" class="text-danger"></span>
-            </div>
-        </div>
-
-        <!-- Publisher Section -->
-        <div class="row my-2">
-            <div class="col-4">
-                <label asp-for="NewGame.PublisherID" class="form-label"></label>
-            </div>
-            <div class="col-12">
-                <select asp-for="NewGame.PublisherID" class="form-control" asp-items="Model.Publishers"></select>
-                <span asp-validation-for="NewGame.PublisherID" class="text-danger"></span>
             </div>
         </div>
 

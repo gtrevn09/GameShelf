@@ -1,6 +1,6 @@
 ﻿@page "{id:int}"
 @model GameShelf_Web.Pages.Games.EditGameModel
-@{   
+@{
 }
 
 <div class="mainBackground">
@@ -63,17 +63,6 @@
             <div class="col-12">
                 <select asp-for="CurrentGame.PlatformID" class="form-control" asp-items="Model.Platforms"></select>
                 <span asp-validation-for="CurrentGame.PlatformID" class="text-danger"></span>
-            </div>
-        </div>
-
-        <!-- Publisher -->
-        <div class="row my-2">
-            <div class="col-4">
-                <label asp-for="CurrentGame.PublisherID" class="form-label"></label>
-            </div>
-            <div class="col-12">
-                <select asp-for="CurrentGame.PublisherID" class="form-control" asp-items="Model.Publishers"></select>
-                <span asp-validation-for="CurrentGame.PublisherID" class="text-danger"></span>
             </div>
         </div>
 
