@@ -26,44 +26,44 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Index"> <i class="bi bi-house"></i> Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Games/BrowseGames">Browse Games</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Games/BrowseGames"><i class="bi bi-controller"></i> Browse Games</a>
                         </li>
                         @if (User.Identity.IsAuthenticated) {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Signout">Sign out</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Signout"><i class="bi bi-box-arrow-right"></i> Sign out</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Profile">My Profile</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Profile"><i class="bi bi-person-circle"></i> My Profile</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Genres/GenreList">Genres</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Genres/GenreList"><i class="bi bi-tags"></i> Genres</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Developers/DeveloperList">Developers</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Developers/DeveloperList"><i class="bi bi-person-gear"></i> Developers</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Platforms/PlatformList">Platforms</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Platforms/PlatformList"><i class="bi bi-pc-horizontal"></i> Platforms</a>
                             </li>
                         }
                         else {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Register">Register</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Register"><i class="bi bi-person-plus"></i> Register</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Signin">Sign In</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Account/Signin"><i class="bi bi-unlock"></i> Sign In</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Genres/GenreList">Genres</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Genres/GenreList"><i class="bi bi-tags"></i> Genres</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Developers/DeveloperList">Developers</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Developers/DeveloperList"><i class="bi bi-person-gear"></i> Developers</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Platforms/PlatformList">Platforms</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Platforms/PlatformList"><i class="bi bi-pc-horizontal"></i> Platforms</a>
                             </li>
                         }           
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy"><i class="bi bi-shield-slash"></i> Privacy</a>
                         </li>
                     </ul>
                 </div>

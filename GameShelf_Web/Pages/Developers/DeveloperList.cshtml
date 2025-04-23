@@ -2,11 +2,19 @@
 @model GameShelf_Web.Pages.Developers.DeveloperListModel
 @{
 }
+
 <div class="row text-center">
     <div class="col-12">
         <label class="fs-1 header-profile">Developer List</label>
     </div>
 </div>
+
+@if (TempData["AccessDeniedMessage"] != null)
+{
+    <div class="alert alert-danger fw-bold" role="alert">
+        @TempData["AccessDeniedMessage"]
+    </div>
+}
 
 <div class="row mt-1 mb-3">
     <div class="col-12 d-flex align-items-center">

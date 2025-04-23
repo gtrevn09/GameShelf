@@ -2,15 +2,26 @@
 @model GameShelf_Web.Pages.Platforms.PlatformListModel
 @{
 }
+
 <div class="row text-center">
     <div class="col-12">
         <label class="fs-1 header-profile">Platform List</label>
     </div>
 </div>
 
+<!-- 🔴 Alert Message -->
+@if (TempData["AccessDeniedMessage"] != null)
+{
+    <div class="alert alert-danger fw-bold" role="alert">
+        @TempData["AccessDeniedMessage"]
+    </div>
+}
+
 <div class="row mt-1 mb-3">
     <div class="col-12 d-flex align-items-center">
-        <a asp-page="AddPlatform" class="btn btn-primary fw-bold px-4 py-2"><i class="bi bi-database-fill-add"></i>  Add Platform</a>
+        <a asp-page="AddPlatform" class="btn btn-primary fw-bold px-4 py-2">
+            <i class="bi bi-database-fill-add"></i>  Add Platform
+        </a>
     </div>
 </div>
 

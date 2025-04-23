@@ -30,6 +30,20 @@ namespace GameShelf_Web.Pages.Developers
                 using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     conn.Open();
+
+                    string checkSql = "SELECT COUNT(*) FROM Game WHERE DeveloperID = @DeveloperID";
+                    using (SqlCommand checkCmd = new SqlCommand(checkSql, conn))
+                    {
+                        checkCmd.Parameters.AddWithValue("@DeveloperID", id);
+                        int count = (int)checkCmd.ExecuteScalar();
+
+                        if (count > 0)
+                        {
+                            AccessDeniedMessage = "Cannot delete developer — they are still linked to one or more games.";
+                            return RedirectToPage("DeveloperList");
+                        }
+                    }
+
                     string sql = "DELETE FROM Developer WHERE DeveloperID = @DeveloperID";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -54,14 +68,14 @@ namespace GameShelf_Web.Pages.Developers
                     conn.Open();
 
                     string sql = @"
-                        SELECT 
-                            d.DeveloperID, 
-                            d.DeveloperName, 
-                            COUNT(g.GameID) AS GameCount
-                        FROM Developer d
-                        LEFT JOIN Game g ON d.DeveloperID = g.DeveloperID
-                        GROUP BY d.DeveloperID, d.DeveloperName
-                        ORDER BY d.DeveloperName";
+                SELECT 
+                    d.DeveloperID, 
+                    d.DeveloperName, 
+                    COUNT(g.GameID) AS GameCount
+                FROM Developer d
+                LEFT JOIN Game g ON d.DeveloperID = g.DeveloperID
+                GROUP BY d.DeveloperID, d.DeveloperName
+                ORDER BY COUNT(g.GameID) DESC";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
