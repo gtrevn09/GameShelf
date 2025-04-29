@@ -1,0 +1,20 @@
+﻿@page
+@model GameShelf_Web.Pages.Errors.AccessDeniedModel
+@{
+    Layout = "_Layout";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="display-4 text-danger">Access Denied</h1>
+    <p class="lead">Admin permission is required to access this page.</p>
+    <p>If you believe this is a mistake, please contact your administrator.</p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="/" class="btn btn-primary">
+            <i class="bi bi-house-door-fill"></i> Return Home
+        </a>
+        <a href="/Account/Profile" class="btn btn-secondary">
+            <i class="bi bi-person-circle"></i> Go to My Profile
+        </a>
+    </div>
+</div>

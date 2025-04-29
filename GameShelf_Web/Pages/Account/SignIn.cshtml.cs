@@ -27,7 +27,7 @@ namespace GameShelf_Web.Pages.Account
                 using (SqlConnection connection = new SqlConnection(AppHelper.GetDBConnectionString()))
                 {
                     string cmdText = @"
-                        SELECT SystemUserID, SystemUserPassword, SystemUserFirstName, UserTypeID 
+                        SELECT SystemUserID, SystemUserPassword, SystemUserFirstName, UserTypeID, SystemUserProfileImage 
                         FROM SystemUser 
                         WHERE SystemUserUserName = @username";
 
@@ -47,6 +47,7 @@ namespace GameShelf_Web.Pages.Account
                             int userId = reader.GetInt32(0);
                             string firstName = reader.GetString(2);
                             int userTypeId = reader.GetInt32(3);
+                            string profileImagePath = reader.GetString(4);
                             string roleName = userTypeId == 1 ? "Admin" : "User";
 
                             var claims = new List<Claim>
@@ -55,7 +56,8 @@ namespace GameShelf_Web.Pages.Account
                                 new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
                                 new Claim("SystemUserID", userId.ToString()),
                                 new Claim(ClaimTypes.GivenName, firstName),
-                                new Claim(ClaimTypes.Role, roleName)
+                                new Claim(ClaimTypes.Role, roleName),
+                                new Claim("ProfilePicturePath", profileImagePath)
                             };
 
                             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

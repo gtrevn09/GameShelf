@@ -1,7 +1,15 @@
 ﻿@page
 @model GameShelf_Web.Pages.Developers.AddDeveloperModel
+@using Microsoft.AspNetCore.Authorization
+@using System.Security.Claims
+
 @{
-	 <div class="mainBackground">
+    var isAdmin = User.IsInRole("Admin");
+}
+
+@if (isAdmin)
+{
+    <div class="mainBackground">
         <div class="row my-2">
             <div class="col-12 text-center">
                 <label class="form-label fs-1 header-register">Add Developer</label>
@@ -23,5 +31,11 @@
                 </div>
             </div>
         </form>
+    </div>
+}
+else
+{
+    <div class="text-center text-danger mt-5 fs-4">
+        You are not authorized to view this page.
     </div>
 }
