@@ -11,24 +11,30 @@
             <h3 class="card-title text-center mb-4">Edit Profile</h3>
 
             <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
                 <div class="mb-3">
                     <label asp-for="UserProfile.FirstName" class="form-label">First Name</label>
-                    <input asp-for="UserProfile.FirstName" class="form-control" />
+                    <input asp-for="UserProfile.FirstName" name="UserProfile.FirstName" class="form-control" />
+                    <span asp-validation-for="UserProfile.FirstName" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="UserProfile.LastName" class="form-label">Last Name</label>
-                    <input asp-for="UserProfile.LastName" class="form-control" />
+                    <input asp-for="UserProfile.LastName" name="UserProfile.LastName" class="form-control" />
+                    <span asp-validation-for="UserProfile.LastName" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="UserProfile.Email" class="form-label">Email</label>
-                    <input asp-for="UserProfile.Email" class="form-control" />
+                    <input asp-for="UserProfile.Email" name="UserProfile.Email" class="form-control" />
+                    <span asp-validation-for="UserProfile.Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="UserProfile.ProfileImageURL" class="form-label">Profile Image URL</label>
-                    <input asp-for="UserProfile.ProfileImageURL" class="form-control" />
+                    <input asp-for="UserProfile.ProfileImageURL" name="UserProfile.ProfileImageURL" class="form-control" />
+                    <span asp-validation-for="UserProfile.ProfileImageURL" class="text-danger"></span>
                 </div>
 
                 <div class="d-grid gap-2 mt-4">
