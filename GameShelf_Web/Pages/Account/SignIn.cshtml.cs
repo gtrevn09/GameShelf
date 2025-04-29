@@ -53,8 +53,9 @@ namespace GameShelf_Web.Pages.Account
                             {
                                 new Claim(ClaimTypes.Name, LoginUser.Username),
                                 new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
+                                new Claim("SystemUserID", userId.ToString()),
                                 new Claim(ClaimTypes.GivenName, firstName),
-                                new Claim(ClaimTypes.Role, roleName) // 🔐 Add role claim
+                                new Claim(ClaimTypes.Role, roleName)
                             };
 
                             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

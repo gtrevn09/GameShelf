@@ -22,5 +22,7 @@ namespace GameShelf_Web.Model
         [Display(Name = "Last Login Time")]
         public DateTime LastLoginTime { get; set; }
 
+        public int UserTypeID { get; set; }
+
     }
 }

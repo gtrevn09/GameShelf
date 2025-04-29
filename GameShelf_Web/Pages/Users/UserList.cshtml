@@ -1,0 +1,58 @@
+﻿@page
+@model GameShelf_Web.Pages.Users.UserListModel
+@{
+}
+
+<div class="row text-center">
+    <div class="col-12">
+        <label class="fs-1 header-profile">User List</label>
+    </div>
+</div>
+
+@if (TempData["AccessDeniedMessage"] != null)
+{
+    <div class="alert alert-danger fw-bold" role="alert">
+        @TempData["AccessDeniedMessage"]
+    </div>
+}
+
+<p class="text-muted">Current UserID: @Model.CurrentUserID</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.UserList)
+        {
+            <tr>
+                <td>
+                    @user.UserName
+                    @if (user.UserID == Model.CurrentUserID)
+                    {
+                        <span class="text-muted">(You)</span>
+                    }
+                </td>
+                <td>
+                    @if (user.UserID != Model.CurrentUserID)
+                    {
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@user.UserID" class="d-inline">
+                            <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Are you sure you want to delete this user? This action cannot be undone.');"
+                                    aria-label="Delete @user.UserName">
+                                <i class="bi bi-trash3"></i> Delete
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Cannot delete self</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

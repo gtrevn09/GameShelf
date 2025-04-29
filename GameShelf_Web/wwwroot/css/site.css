@@ -109,7 +109,6 @@ body {
     border-radius: 8px;
     display: inline-block;
 }
-/* Full wrapper for landing background */
 .landing-wrapper {
     position: relative;
     width: 100%;
@@ -117,7 +116,6 @@ body {
     overflow: hidden;
 }
 
-/* Side fade overlay for better readability */
 .side-fade-overlay {
     position: absolute;
     top: 0;
@@ -127,6 +125,23 @@ body {
     pointer-events: none;
     background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.7) 100%);
 }
+
+.fade-in {
+    animation: fadeInUp 0.6s ease-in-out both;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 
 

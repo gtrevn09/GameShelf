@@ -11,26 +11,38 @@ namespace GameShelf_Web.Pages.Account
     [Authorize]
     public class ProfileModel : PageModel
     {
-        [BindProperty]  
+        [BindProperty]
         public ProfileView UserProfile { get; set; } = new ProfileView();
+
         public void OnGet()
         {
-            //get user id
             int userID = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
             PopulateUserProfile(userID);
         }
 
-        //method responsible for populating the user profile
         private void PopulateUserProfile(int userID)
         {
             using (SqlConnection conn = new SqlConnection(AppHelper.GetDBConnectionString()))
             {
-                conn.Open(); // opens connection
-                string sql = "SELECT SystemUserFirstName, SystemUserLastName, SystemUserUserName, SystemUserEmail, SystemUserProfileImage, LastLoginTime FROM SystemUser WHERE SystemUserID = @userID";
-                SqlCommand cmd = new SqlCommand(sql, conn);  // create sql cmnd
+                conn.Open();
+
+                string sql = @"
+                    SELECT 
+                        SystemUserFirstName, 
+                        SystemUserLastName, 
+                        SystemUserUserName, 
+                        SystemUserEmail, 
+                        SystemUserProfileImage, 
+                        LastLoginTime, 
+                        UserTypeID 
+                    FROM SystemUser 
+                    WHERE SystemUserID = @userID";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@userID", userID);
+
                 SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.HasRows) // read all rows
+                if (reader.HasRows)
                 {
                     reader.Read();
                     UserProfile.FirstName = reader.GetString(0);
@@ -39,7 +51,7 @@ namespace GameShelf_Web.Pages.Account
                     UserProfile.Email = reader.GetString(3);
                     UserProfile.ProfileImageURL = reader.GetString(4);
                     UserProfile.LastLoginTime = reader.GetDateTime(5);
-
+                    UserProfile.UserTypeID = reader.GetInt32(6);
                 }
             }
         }
