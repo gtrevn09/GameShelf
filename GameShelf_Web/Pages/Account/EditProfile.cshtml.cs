@@ -22,10 +22,10 @@ namespace GameShelf_Web.Pages.Account
 
         public IActionResult OnPost()
         {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return Page();
+            //}
 
             int userID = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
 
