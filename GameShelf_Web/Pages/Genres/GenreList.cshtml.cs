@@ -37,12 +37,6 @@ namespace GameShelf_Web.Pages.Genres
                     {
                         checkCmd.Parameters.AddWithValue("@GenreID", id);
                         int count = (int)checkCmd.ExecuteScalar();
-
-                        if (count > 0)
-                        {
-                            AccessDeniedMessage = "Cannot delete genre — it is still linked to one or more games.";
-                            return RedirectToPage("GenreList");
-                        }
                     }
 
                     string sql = "DELETE FROM Genre WHERE GenreID = @GenreID";
