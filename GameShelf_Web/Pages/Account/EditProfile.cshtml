@@ -26,9 +26,8 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="UserProfile.Email" class="form-label">Email</label>
-                    <input asp-for="UserProfile.Email" name="UserProfile.Email" class="form-control" />
-                    <span asp-validation-for="UserProfile.Email" class="text-danger"></span>
+                    <label class="form-label">Email</label>
+                    <p class="form-control-plaintext">@Model.UserProfile.Email</p>
                 </div>
 
                 <div class="mb-3">
