@@ -34,7 +34,7 @@ namespace GameShelf_Web.Pages.Account
                     command.Parameters.AddWithValue("@LastName", NewUser.LastName);
                     command.Parameters.AddWithValue("@Email", NewUser.Email);
                     command.Parameters.AddWithValue("@Password", AppHelper.GeneratePasswordHash(NewUser.Password));
-                    command.Parameters.AddWithValue("@ProfileImage", "/NewFolder1/Sample_User_Icon.png");
+                    command.Parameters.AddWithValue("@ProfileImage", "default.png");
                     // 3. execute query
                     connection.Open();
                     command.ExecuteNonQuery();
