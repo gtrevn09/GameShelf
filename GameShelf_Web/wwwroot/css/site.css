@@ -140,7 +140,18 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
+
+
 }
+
+.profile-image {
+    object-fit: cover;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #dee2e6;
+}
+
 
 
 
